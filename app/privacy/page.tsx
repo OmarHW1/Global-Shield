@@ -1,5 +1,13 @@
+import { pageMetadata } from "@/lib/site"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Lock, Eye, Database, AlertTriangle } from "lucide-react"
+
+export const metadata = pageMetadata({
+  title: "Privacy Policy | Global Shield",
+  description:
+    "How Global Shield Close Protection collects, uses and protects personal information.",
+  path: "/privacy",
+})
 
 export default function PrivacyPage() {
   return (
@@ -85,14 +93,13 @@ export default function PrivacyPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p>We implement military-grade security measures to protect your data:</p>
+                <p>We take the following measures to protect your data:</p>
                 <ul className="list-disc pl-6 space-y-2">
-                  <li>End-to-end encryption for all communications</li>
+                  <li>Encrypted connections (HTTPS) for information sent through this website</li>
                   <li>Secure, access-controlled data storage systems</li>
                   <li>Regular security audits and penetration testing</li>
                   <li>Background-verified personnel with security clearances</li>
                   <li>Strict need-to-know access protocols</li>
-                  <li>ISO 27001 compliant information security management</li>
                 </ul>
               </CardContent>
             </Card>
@@ -190,8 +197,8 @@ export default function PrivacyPage() {
                   <p>
                     <strong>Data Protection Officer</strong>
                   </p>
-                  <p>Email: info@globalshield.com</p>
-                  <p>Phone: +44 (0) 749 758 0732</p>
+                  <p>Email: info@globalshield.co.uk</p>
+                  <p>Phone: +44 (0) 7497 580 732</p>
                   <p>Address: London, United Kingdom</p>
                 </div>
                 <p className="text-sm text-gray-600">

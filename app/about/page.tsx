@@ -1,7 +1,15 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import Link from "next/link"
+import { pageMetadata } from "@/lib/site"
 import { Shield, Users, Globe, Award, Eye, Clock, Target, CheckCircle, ArrowRight, Star } from "lucide-react"
+
+export const metadata = pageMetadata({
+  title: "About Us | Global Shield Close Protection, London",
+  description:
+    "Meet Global Shield, a London-based close protection company working with private clients, executives, families and public figures.",
+  path: "/about",
+})
 
 export default function AboutPage() {
   return (
@@ -13,7 +21,7 @@ export default function AboutPage() {
           <div className="w-24 h-1 bg-white mx-auto mb-8" />
           <p className="text-xl text-gray-300 mb-8 leading-relaxed">
             Founded on the principles of precision, discretion, and unwavering commitment to client safety, Global
-            Shield Protection has established itself as the premier choice for elite security services worldwide.
+            Shield Protection has built its work around protecting people without taking over their lives.
           </p>
         </div>
       </section>
@@ -33,7 +41,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   Our founding team, comprised of elite professionals from military special forces and intelligence
-                  agencies, recognized the need for a security company that could operate seamlessly across
+                  agencies, recognised the need for a security company that could operate seamlessly across
                   international borders while maintaining the utmost confidentiality and professionalism.
                 </p>
                 <p>
@@ -112,7 +120,7 @@ export default function AboutPage() {
             <h2 className="text-4xl font-bold mb-6 text-black">Our Track Record</h2>
             <div className="w-24 h-1 bg-black mx-auto mb-8" />
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Numbers that reflect our commitment to excellence and client satisfaction.
+              The experience behind our service.
             </p>
           </div>
 
@@ -142,8 +150,8 @@ export default function AboutPage() {
               <div className="w-20 h-20 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle className="w-10 h-10 text-white" />
               </div>
-              <div className="text-5xl font-bold text-black mb-2">100%</div>
-              <div className="text-gray-600 font-medium">Success Rate</div>
+              <div className="text-5xl font-bold text-black mb-2">24/7</div>
+              <div className="text-gray-600 font-medium">Availability</div>
             </div>
           </div>
         </div>
@@ -169,7 +177,7 @@ export default function AboutPage() {
                 </div>
                 <h3 className="text-xl font-bold mb-4 text-black">Military Trained Personnel</h3>
                 <p className="text-gray-600 leading-relaxed">
-                  Elite personnel with proven military and security backgrounds from specialized units and law
+                  Elite personnel with proven military and security backgrounds from specialised units and law
                   enforcement agencies worldwide.
                 </p>
               </CardContent>

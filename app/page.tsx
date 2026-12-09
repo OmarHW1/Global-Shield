@@ -1,7 +1,4 @@
-"use client"
-
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -18,106 +15,128 @@ import {
   Search,
   Star,
   ArrowRight,
+  ShieldCheck,
+  Lock,
+  MapPin,
+  Phone,
 } from "lucide-react"
 import Image from "next/image"
-import { HeroRightModule, type HeroModuleType } from "@/components/hero-right-modules"
+import { HeroRightModule } from "@/components/hero-right-modules"
+import { FaqSection } from "@/components/faq-section"
+import { formatDate, postHref, posts } from "@/lib/posts"
+import { pageMetadata, SITE } from "@/lib/site"
+
+export const metadata = pageMetadata({
+  title: "Close Protection & Bodyguards in London | Global Shield",
+  description:
+    "SIA-licensed bodyguards, residential security, secure transport and travel security for private clients, executives and public figures. Based in London.",
+  path: "/",
+})
+
+const faqs = [
+  {
+    q: "What is the difference between a bodyguard and a close protection officer?",
+    a: "They describe the same job. Close protection officer, or close protection operative, is the professional term used in the UK, and close protection is the name of the SIA licence. The work covers planning, route checks and spotting problems early, as well as staying physically close to the client.",
+  },
+  {
+    q: "How much does a bodyguard cost in London?",
+    a: "London providers commonly publish guide prices of around £500 to £1,000 per officer per day, plus VAT and expenses. The final figure depends on risk, hours, team size and travel. We quote for each assignment after a confidential conversation.",
+  },
+  {
+    q: "Are bodyguards in the UK armed?",
+    a: "No. Private close protection officers in the UK do not carry firearms. Protection relies on planning, awareness, positioning and moving the client away from danger.",
+  },
+  {
+    q: "Can I hire close protection for a single day or event?",
+    a: "Yes. Protection can be arranged for a single event, a visit to London, a trip abroad or on a continuing basis. Tell us the dates, locations and any specific concerns so we can recommend the right level of cover.",
+  },
+  {
+    q: "Will my enquiry stay confidential?",
+    a: "Yes. Enquiries are treated as confidential and we can work under a non-disclosure agreement. If you would rather not use a form, you can reach us on Signal, WhatsApp or Telegram.",
+  },
+]
 
 export default function HomePage() {
-  const searchParams = useSearchParams()
-  const moduleType = (searchParams.get("module") as HeroModuleType) || "mini-request"
-  const showRight = moduleType !== "none"
-
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center text-white overflow-hidden">
-        {/* Background Image */}
+      <section className="relative flex items-center text-white overflow-hidden lg:min-h-[calc(100vh-4rem)]">
         <div className="absolute inset-0">
           <Image
-            src="/images/london-financial-district-hero.png"
+            src="/images/london-financial-district-hero.jpg"
             alt="London Financial District"
             fill
-            className="object-cover -translate-x-2"
+            className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-black/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/70 to-black/50" />
         </div>
 
-        {/* Content Container */}
-        <div className="relative z-10 max-w-6xl mx-auto px-4 w-full">
-          <div className="flex justify-center mb-12">
-            <Image
-              src="/images/c2-white-logo.png"
-              alt="Global Shield Close Protection Logo"
-              width={300}
-              height={300}
-              className="w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 object-contain opacity-90"
-              priority
-            />
-          </div>
-
-          <div className={showRight ? "grid lg:grid-cols-2 gap-16 items-start" : "flex items-center justify-center"}>
-            {/* Left Column: Company Overview */}
-            <div
-              className={
-                showRight
-                  ? "space-y-8 backdrop-blur-sm bg-black/20 p-8 rounded-lg"
-                  : "max-w-3xl text-center space-y-8 backdrop-blur-sm bg-black/20 p-8 rounded-lg"
-              }
-            >
-              <div>
-                <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                  Bespoke Close Protection
-                  <span className="block text-gray-300">International Risk Management</span>
-                </h1>
-                <div className={showRight ? "w-24 h-1 bg-white mb-8" : "w-24 h-1 bg-white mb-8 mx-auto"} />
-                <h2 className="text-2xl md:text-3xl font-light mb-8 text-gray-200">
-                  Precision. Discretion. Peace of Mind.
-                </h2>
-                <p
-                  className={
-                    showRight
-                      ? "text-lg text-gray-300 leading-relaxed mb-8 max-w-lg"
-                      : "text-lg text-gray-300 leading-relaxed mb-8 mx-auto max-w-2xl"
-                  }
+        <div className="relative z-10 max-w-6xl mx-auto px-4 py-16 lg:py-20 w-full">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+              <Image
+                src="/images/c2-white-logo.png"
+                alt="Global Shield Close Protection logo"
+                width={96}
+                height={96}
+                className="w-16 h-16 md:w-20 md:h-20 object-contain mb-6"
+                priority
+              />
+              <p className="text-sm font-medium uppercase tracking-[0.2em] text-gray-300 mb-4">
+                Precision. Discretion. Peace of Mind.
+              </p>
+              <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                Close Protection in London
+                <span className="block text-gray-300">and Worldwide</span>
+              </h1>
+              <p className="text-lg text-gray-200 leading-relaxed mb-8 max-w-lg">
+                SIA-licensed close protection officers for private clients, families, executives and public figures,
+                with residential security, secure transport and travel security.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" className="bg-white text-black hover:bg-gray-100 px-8 text-lg font-medium" asChild>
+                  <Link href="/request">Request Protection</Link>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-white text-white hover:bg-white hover:text-black px-8 text-lg font-medium bg-transparent"
+                  asChild
                 >
-                  Global Shield Protection provides tailored security services for high-net-worth individuals,
-                  celebrities, executives, and diplomats. With a team of elite professionals from military and
-                  intelligence backgrounds, we ensure protection at the most sensitive and high-profile events
-                  worldwide.
-                </p>
-              </div>
-
-              <div
-                className={
-                  showRight ? "flex flex-col sm:flex-row gap-4" : "flex flex-col sm:flex-row gap-4 justify-center"
-                }
-              >
-                <Link href="/request">
-                  <Button size="lg" className="bg-white text-black hover:bg-gray-100 px-8 py-4 text-lg font-medium">
-                    Request Protection
-                  </Button>
-                </Link>
-                <Link href="/services">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="border-white text-white hover:bg-white hover:text-black px-8 py-4 text-lg font-medium bg-transparent"
-                  >
-                    Explore Our Services
-                  </Button>
-                </Link>
+                  <a href={SITE.phoneHref}>
+                    <Phone className="mr-2 w-5 h-5" />
+                    {SITE.phoneDisplay}
+                  </a>
+                </Button>
               </div>
             </div>
 
-            {/* Right Column: Conditionally rendered module */}
-            {showRight && (
-              <div className="space-y-6">
-                <HeroRightModule type={moduleType} />
-              </div>
-            )}
+            <div>
+              <HeroRightModule type="mini-request" />
+            </div>
           </div>
         </div>
+      </section>
+
+      {/* Trust Strip */}
+      <section aria-label="Why clients trust us" className="bg-black text-white border-t border-white/10">
+        <ul className="max-w-6xl mx-auto px-4 py-6 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5">
+          {[
+            { icon: ShieldCheck, title: "SIA-licensed officers", text: "Every officer licensed for close protection" },
+            { icon: Lock, title: "Strictly confidential", text: "NDAs available on request" },
+            { icon: Clock, title: "24/7 phone line", text: "Call or message at any hour" },
+            { icon: MapPin, title: "London based", text: "UK and international cover" },
+          ].map((item) => (
+            <li key={item.title} className="flex items-start gap-3">
+              <item.icon className="w-6 h-6 shrink-0 text-gray-300 mt-0.5" aria-hidden="true" />
+              <div>
+                <p className="font-semibold leading-snug">{item.title}</p>
+                <p className="text-sm text-gray-400 leading-snug">{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* About Snapshot */}
@@ -138,8 +157,8 @@ export default function HomePage() {
               <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
                 <Award className="w-8 h-8 text-white" />
               </div>
-              <div className="text-4xl font-bold text-black mb-2">20+</div>
-              <div className="text-gray-600 font-medium">Years Experience</div>
+              <div className="text-4xl font-bold text-black mb-2">SIA</div>
+              <div className="text-gray-600 font-medium">Licensed Officers</div>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
@@ -198,7 +217,7 @@ export default function HomePage() {
               },
               {
                 icon: UserCheck,
-                title: "Celebrity/VIP Escort",
+                title: "Celebrity & VIP Protection",
                 desc: "Discreet protection for public figures and celebrities",
                 slug: "celebrity-vip-escort",
               },
@@ -253,7 +272,7 @@ export default function HomePage() {
               {
                 icon: Shield,
                 title: "Tailored Risk Assessments",
-                desc: "Customized security solutions for your unique needs",
+                desc: "Tailored security solutions for your unique needs",
               },
             ].map((feature, index) => (
               <div key={index} className="text-center">
@@ -371,7 +390,11 @@ export default function HomePage() {
 
             <div className="grid md:grid-cols-2 gap-8 mb-8">
               <div>
-                <h4 className="text-xl font-semibold text-black mb-3">London, United Kingdom</h4>
+                <h4 className="text-xl font-semibold text-black mb-3">
+                  <Link href="/close-protection-london" className="underline hover:text-gray-700">
+                    London, United Kingdom
+                  </Link>
+                </h4>
                 <p className="text-gray-700 leading-relaxed mb-4">
                   London's security landscape includes targeted luxury watch robberies in Mayfair, hostile surveillance
                   near high-end retail districts, and persistent paparazzi pressure outside premium hotels and
@@ -385,7 +408,7 @@ export default function HomePage() {
                 <h4 className="text-xl font-semibold text-black mb-3">Paris, France</h4>
                 <p className="text-gray-700 leading-relaxed mb-4">
                   High-footfall tourist zones and fashion industry events demand precise movement control and crowd
-                  management expertise. Our Paris operations focus on discrete hotel exits, secure routing along the
+                  management expertise. Our Paris operations focus on discreet hotel exits, secure routing along the
                   Right Bank and Left Bank, and comprehensive contingency planning around protest activity and public
                   demonstrations that can disrupt travel plans.
                 </p>
@@ -451,17 +474,17 @@ export default function HomePage() {
               <ul className="space-y-2">
                 <li>
                   <Link href="/case-studies" className="text-black underline hover:text-gray-700">
-                    Case Studies: Real-World Protection Scenarios
+                    Security Articles and News Analysis
                   </Link>
                 </li>
                 <li>
-                  <Link href="/industries" className="text-black underline hover:text-gray-700">
-                    Industry-Specific Security Solutions
+                  <Link href="/blog/bodyguard-cost-london" className="text-black underline hover:text-gray-700">
+                    How Much Does a Bodyguard Cost in London?
                   </Link>
                 </li>
                 <li>
                   <Link href="/testimonials" className="text-black underline hover:text-gray-700">
-                    Client Testimonials and Success Stories
+                    Client Testimonials
                   </Link>
                 </li>
               </ul>
@@ -470,150 +493,44 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Real World Risks & How We Respond */}
+      {/* Security Guides & Analysis */}
       <section className="py-24 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-black">Real World Risks & How We Respond</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-black">Security Guides & Analysis</h2>
             <div className="w-24 h-1 bg-black mx-auto mb-8" />
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Learn how real-world risks unfold — and how our team would have kept our clients secure, discreetly and
-              effectively.
+              Practical guides and analysis of incidents in London, and what they mean for your own security.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {/* Knightsbridge Watch Attack Analysis */}
-            <Card className="border-0 shadow-lg bg-white">
-              <CardContent className="p-6">
-                
-                <h3 className="font-bold text-black mb-2">Knightsbridge Watch Attack</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed italic">
-                  "A targeted attack in London's luxury district exposes the risks facing high-net-worth individuals —
-                  and the critical role of proactive security."
-                </p>
-                <Link href="/blog/knightsbridge-watch-attack-analysis">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 bg-transparent"
-                  >
-                    Read Full Analysis
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Luxury Watch Robbery Analysis */}
-            <Card className="border-0 shadow-lg bg-white">
-              <CardContent className="p-6">
-                
-                <h3 className="font-bold text-black mb-2">Luxury Watch Robbery Prevention</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed italic">
-                  "A recent incident in Mayfair saw a targeted luxury watch robbery in broad daylight. Here's how we
-                  would have prevented such an attack through proactive measures."
-                </p>
-                <Link href="/case-studies">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 bg-transparent"
-                  >
-                    Read Full Analysis
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Celebrity Stalker Case Study */}
-            <Card className="border-0 shadow-lg bg-white">
-              <CardContent className="p-6">
-                
-                <h3 className="font-bold text-black mb-2">Celebrity Stalking Campaign</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed italic">
-                  "When a Hollywood star faced escalating threats from an obsessive fan, our team implemented a
-                  comprehensive protection strategy to neutralize the threat."
-                </p>
-                <Link href="/case-studies">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 bg-transparent"
-                  >
-                    Read Full Analysis
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Executive Protection Trends */}
-            <Card className="border-0 shadow-lg bg-white">
-              <CardContent className="p-6">
-                
-                <h3 className="font-bold text-black mb-2">Executive Protection Trends 2025</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed italic">
-                  "The landscape of executive protection continues to evolve with new technologies and threat vectors.
-                  Key trends shaping close protection services."
-                </p>
-                <Link href="/case-studies">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 bg-transparent"
-                  >
-                    Read Full Analysis
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Residential Security Best Practices */}
-            <Card className="border-0 shadow-lg bg-white">
-              <CardContent className="p-6">
-                
-                <h3 className="font-bold text-black mb-2">Residential Security for UHNW Families</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed italic">
-                  "Ultra-high-net-worth families require sophisticated residential security that balances protection
-                  with privacy and comfort."
-                </p>
-                <Link href="/case-studies">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 bg-transparent"
-                  >
-                    Read Full Analysis
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* High-Profile Event Security */}
-            <Card className="border-0 shadow-lg bg-white">
-              <CardContent className="p-6">
-                
-                <h3 className="font-bold text-black mb-2">High-Profile Event Security</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed italic">
-                  "Managing security for red carpet events, premieres, and high-profile gatherings requires specialized
-                  expertise in crowd control and media management."
-                </p>
-                <Link href="/case-studies">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 bg-transparent"
-                  >
-                    Read Full Analysis
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+            {posts.slice(0, 6).map((post) => (
+              <Link key={post.slug} href={postHref(post)} className="group">
+                <Card className="h-full border-0 shadow-lg transition-shadow hover:shadow-xl overflow-hidden">
+                  <Image
+                    src={post.image}
+                    alt=""
+                    width={600}
+                    height={400}
+                    className="h-44 w-full object-cover"
+                  />
+                  <CardContent className="p-6">
+                    <p className="mb-2 text-sm text-gray-500">
+                      {post.category} · {formatDate(post.modified ?? post.date)}
+                    </p>
+                    <h3 className="mb-2 font-bold text-black group-hover:underline">{post.title}</h3>
+                    <p className="leading-relaxed text-gray-600">{post.excerpt}</p>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
           </div>
 
           <div className="text-center">
             <Link href="/case-studies">
               <Button size="lg" className="bg-black text-white hover:bg-gray-800 px-8 py-4 text-lg font-medium">
-                Read All Case Studies
+                Read All Articles
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
@@ -683,6 +600,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <FaqSection heading="Close Protection FAQs" items={faqs} />
+
       {/* Join Us - Recruitment */}
       <section className="py-24 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4">
@@ -691,7 +610,7 @@ export default function HomePage() {
             <div className="w-24 h-1 bg-black mx-auto mb-8" />
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Are you an elite security professional looking to join the world's most prestigious protection team? We're
-              always seeking exceptional individuals with military, law enforcement, or specialized security
+              always seeking exceptional individuals with military, law enforcement, or specialised security
               backgrounds.
             </p>
           </div>
@@ -754,11 +673,7 @@ export default function HomePage() {
                 <p className="text-xs text-gray-500 text-center">
                   All applications are treated with strict confidentiality. Only successful candidates will be
                   contacted.
-                  <strong>
-                    {" "}
-                    If you attempt to contact us through any method other than the careers email, your application will
-                    be blacklisted.
-                  </strong>
+                  {" "}Please apply by email only.
                 </p>
               </div>
             </div>

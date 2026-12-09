@@ -6,10 +6,9 @@ import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react"
 
 export const metadata = {
   title:
-    "George Clarke Knifepoint Robbery: Why Public Figures Need Close Protection | Global Shield Protection",
+    "George Clarke Knifepoint Robbery: Why Public Figures Need Close Protection | Global Shield",
   description:
     "Security analysis of the George Clarke knifepoint robbery and how professional close protection mitigates risks for public figures in London.",
-  metadataBase: new URL("https://www.globalshieldprotection.com"),
   alternates: {
     canonical: "/blog/george-clarke-knifepoint-robbery-analysis",
   },
@@ -18,12 +17,12 @@ export const metadata = {
     title:
       "George Clarke Knifepoint Robbery: Why Public Figures Need Close Protection",
     description:
-      "How professional close protection could have prevented the incident—and lessons for public figures in London.",
-    url: "https://www.globalshieldprotection.com/blog/george-clarke-knifepoint-robbery-analysis",
+      "How professional close protection reduces the risk, and lessons for public figures in London.",
+    url: "https://www.globalshield.co.uk/blog/george-clarke-knifepoint-robbery-analysis",
     siteName: "Global Shield Protection",
     images: [
       {
-        url: "/london-street-scene-with-security-professional.png",
+        url: "/london-street-scene-with-security-professional.jpg",
         width: 1200,
         height: 630,
         alt: "Close protection operative observing a central London street at night",
@@ -37,8 +36,8 @@ export const metadata = {
     title:
       "George Clarke Knifepoint Robbery: Why Public Figures Need Close Protection",
     description:
-      "How professional close protection could have prevented the incident—and lessons for public figures in London.",
-    images: ["/london-street-scene-with-security-professional.png"],
+      "How professional close protection reduces the risk, and lessons for public figures in London.",
+    images: ["/london-street-scene-with-security-professional.jpg"],
   },
   robots: { index: true, follow: true },
 }
@@ -62,23 +61,23 @@ export default function GeorgeClarkeRobberyAnalysis() {
             description:
               "Security analysis of the George Clarke knifepoint robbery and how professional close protection mitigates risks for public figures in London.",
             image: [
-              "https://www.globalshieldprotection.com/london-street-scene-with-security-professional.png",
+              "https://www.globalshield.co.uk/london-street-scene-with-security-professional.jpg",
             ],
             datePublished: publishedISO,
-            dateModified: publishedISO,
+            dateModified: "2026-12-07T00:00:00.000Z",
             author: { "@type": "Organization", name: "Global Shield Protection" },
             publisher: {
               "@type": "Organization",
               name: "Global Shield Protection",
               logo: {
                 "@type": "ImageObject",
-                url: "https://www.globalshieldprotection.com/images/c2-white-logo.png",
+                url: "https://www.globalshield.co.uk/images/c2-white-logo.png",
               },
             },
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id":
-                "https://www.globalshieldprotection.com/blog/george-clarke-knifepoint-robbery-analysis",
+                "https://www.globalshield.co.uk/blog/george-clarke-knifepoint-robbery-analysis",
             },
           }),
         }}
@@ -88,7 +87,7 @@ export default function GeorgeClarkeRobberyAnalysis() {
       <section className="relative py-32 bg-black text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/london-street-scene-with-security-professional.png"
+            src="/london-street-scene-with-security-professional.jpg"
             alt="Close protection operative observing a central London street at night"
             fill
             priority
@@ -110,8 +109,8 @@ export default function GeorgeClarkeRobberyAnalysis() {
           </nav>
 
           <div className="mb-6 flex items-center gap-2">
-            <span className="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 border border-blue-200">
-              Case Study
+            <span className="px-3 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-800 border border-orange-200">
+              News Analysis
             </span>
           </div>
 
@@ -145,10 +144,8 @@ export default function GeorgeClarkeRobberyAnalysis() {
           <div className="prose prose-lg max-w-none">
             <h2 className="text-3xl font-bold text-black mb-6">Incident Overview</h2>
             <p className="text-gray-700 leading-relaxed mb-6">
-              In <strong>January 2025</strong>, Channel 4 presenter George Clarke was robbed at knifepoint in central
-              London. The assailant targeted Clarke for his high-value watch, threatening him with a blade before
-              fleeing the scene. Clarke escaped unharmed but described the ordeal as “traumatic,” noting how quickly a
-              routine moment can escalate into life-threatening risk.
+              In <strong>December 2024</strong>, Channel 4 presenter George Clarke said he had been robbed of his watch at
+              knifepoint near Oxford Circus in central London. He told followers he could have been stabbed.
             </p>
             <p className="text-gray-700 leading-relaxed mb-8">
               The robbery highlights the increasing risks facing public figures and high-net-worth individuals (HNWIs)
@@ -190,7 +187,7 @@ export default function GeorgeClarkeRobberyAnalysis() {
             </ul>
 
             <h2 className="text-3xl font-bold text-black mb-6">
-              How Close Protection Could Have Prevented This Incident
+              How Close Protection Reduces This Risk
             </h2>
 
             <h3 className="text-2xl font-semibold text-black mb-4">1) Protective Surveillance</h3>
@@ -266,7 +263,7 @@ export default function GeorgeClarkeRobberyAnalysis() {
 
             <div className="bg-gray-50 p-6 rounded-lg mb-8">
               <p className="text-sm text-gray-600 mb-2">
-                <strong>Sources (add your final links):</strong>
+                <strong>Sources:</strong>
               </p>
               <ul className="list-disc pl-6 text-sm text-gray-600 space-y-1">
                 <li>
@@ -350,7 +347,7 @@ export default function GeorgeClarkeRobberyAnalysis() {
               <article className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
                 <div className="relative overflow-hidden">
                   <Image
-                    src="/luxury-jewellery-store-security.png"
+                    src="/luxury-jewellery-store-security.jpg"
                     alt="Retail security measures for high-value jewellery stores"
                     width={400}
                     height={250}

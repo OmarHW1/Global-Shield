@@ -18,15 +18,44 @@ import {
 } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { FaqSection } from "@/components/faq-section"
+import { ServiceJsonLd } from "@/components/json-ld"
+import { pageMetadata, SITE } from "@/lib/site"
+
+const description =
+  "Travel risk assessments, advance planning and close protection for business and family travel in the UK and overseas."
+
+export const metadata = pageMetadata({
+  title: "Travel Security & Executive Protection Abroad | Global Shield",
+  description,
+  path: "/services/travel-security",
+  image: "/images/luxury-private-jet.jpg",
+})
+
+const faqs = [
+  {
+    q: "What does a travel risk assessment cover?",
+    a: "It looks at the destination, your profile, accommodation, routes, meetings, medical facilities and what to do if plans change. You receive practical recommendations for that particular trip."
+  },
+  {
+    q: "How far in advance should I arrange travel security?",
+    a: "As early as you can. More notice allows routes and venues to be checked and local support arranged. If you are travelling at short notice, call us and we will tell you what is realistic."
+  },
+  {
+    q: "Can UK officers work in other countries?",
+    a: "Often, but licensing, visa and local legal requirements vary. These are checked for each destination, and local professionals may be used where they are required or better placed."
+  }
+]
 
 export default function TravelSecurityPage() {
   return (
     <div className="min-h-screen bg-white">
+      <ServiceJsonLd name="Travel Security" description={description} path="/services/travel-security" />
       {/* Hero Section */}
       <section className="relative py-32 bg-black text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/images/international-travel-security.jpg"
+            src="/images/luxury-private-jet.jpg"
             alt="International travel security operations"
             fill
             className="object-cover opacity-30"
@@ -75,7 +104,7 @@ export default function TravelSecurityPage() {
               </p>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                 From pre-travel intelligence briefings to arrival and departure security, we coordinate every aspect of
-                your journey to minimize exposure to threats while maintaining your travel schedule and business
+                your journey to minimise exposure to threats while maintaining your travel schedule and business
                 objectives.
               </p>
 
@@ -143,7 +172,7 @@ export default function TravelSecurityPage() {
               {
                 icon: MapPin,
                 title: "Route Planning",
-                desc: "Secure route optimization with alternative paths and emergency protocols for ground transportation.",
+                desc: "Secure route optimisation with alternative paths and emergency protocols for ground transportation.",
               },
               {
                 icon: Eye,
@@ -193,7 +222,7 @@ export default function TravelSecurityPage() {
               {
                 icon: Globe,
                 title: "Diplomatic Missions",
-                desc: "Specialized security for diplomatic travel with protocol expertise and government liaison.",
+                desc: "Specialised security for diplomatic travel with protocol expertise and government liaison.",
               },
               {
                 icon: Award,
@@ -231,7 +260,7 @@ export default function TravelSecurityPage() {
             {[
               {
                 title: "Europe & UK",
-                desc: "Comprehensive coverage across European capitals with specialized knowledge of local security protocols and diplomatic procedures.",
+                desc: "Comprehensive coverage across European capitals with specialised knowledge of local security protocols and diplomatic procedures.",
                 locations: ["London", "Paris", "Monaco", "Berlin", "Rome", "Amsterdam"],
               },
               {
@@ -241,7 +270,7 @@ export default function TravelSecurityPage() {
               },
               {
                 title: "Asia Pacific & Middle East",
-                desc: "Regional expertise covering major business centers and emerging markets with cultural sensitivity and local partnerships.",
+                desc: "Regional expertise covering major business centres and emerging markets with cultural sensitivity and local partnerships.",
                 locations: ["Dubai", "Singapore", "Hong Kong", "Tokyo", "Sydney", "Mumbai"],
               },
             ].map((region, index) => (
@@ -357,7 +386,7 @@ export default function TravelSecurityPage() {
                   <div>
                     <h3 className="text-lg font-bold mb-2 text-black">24/7 Operations</h3>
                     <p className="text-gray-600">
-                      Round-the-clock operations center providing continuous support and emergency response
+                      Round-the-clock operations centre providing continuous support and emergency response
                       capabilities.
                     </p>
                   </div>
@@ -388,11 +417,15 @@ export default function TravelSecurityPage() {
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
                   <Phone className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">Available on request</span>
+                  <a href={SITE.phoneHref} className="text-gray-700 hover:underline">
+                    {SITE.phoneDisplay}
+                  </a>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Mail className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">info@globalshieldprotection.com</span>
+                  <a href={`mailto:${SITE.email}`} className="text-gray-700 hover:underline">
+                    {SITE.email}
+                  </a>
                 </div>
               </div>
 
@@ -416,6 +449,8 @@ export default function TravelSecurityPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection heading="Travel Security FAQs" items={faqs} />
 
       {/* Related Services */}
       <section className="py-24">
@@ -445,7 +480,7 @@ export default function TravelSecurityPage() {
                     <Shield className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-lg font-bold mb-2 text-black">Secure Transport</h3>
-                  <p className="text-gray-600 text-sm">Armored vehicles and secure transportation solutions</p>
+                  <p className="text-gray-600 text-sm">Chauffeured vehicles with security-trained drivers and planned routes</p>
                 </CardContent>
               </Card>
             </Link>

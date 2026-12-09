@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent } from "@/components/ui/card"
 import { Phone, Mail, MapPin, MessageSquare, Shield } from "lucide-react"
+import { SITE } from "@/lib/site"
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -213,7 +214,7 @@ export default function ContactPage() {
               <div className="mt-8 p-4 bg-gray-50 rounded-lg">
                 <p className="text-sm text-gray-600">
                   <Shield className="w-4 h-4 inline mr-2" />
-                  All communications are encrypted and protected by our confidentiality agreement.
+                  Sent over an encrypted connection and treated in confidence.
                 </p>
               </div>
             </div>
@@ -231,7 +232,9 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <h3 className="font-bold text-lg mb-2 text-black">24/7 Emergency Line</h3>
-                        <p className="text-gray-600">{"+44 (0) 7497 580 732"}</p>
+                        <a href={SITE.phoneHref} className="text-gray-600 hover:underline">
+                          {SITE.phoneDisplay}
+                        </a>
                         <p className="text-sm text-gray-500 mt-1">Available for immediate response</p>
                       </div>
                     </div>
@@ -246,8 +249,10 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <h3 className="font-bold text-lg mb-2 text-black">Email</h3>
-                        <p className="text-gray-600">info@globalshield.co.uk</p>
-                        <p className="text-sm text-gray-500 mt-1">Secure encrypted communication</p>
+                        <a href={`mailto:${SITE.email}`} className="text-gray-600 hover:underline">
+                          {SITE.email}
+                        </a>
+                        <p className="text-sm text-gray-500 mt-1">We treat every enquiry in confidence</p>
                       </div>
                     </div>
                   </CardContent>
@@ -282,7 +287,15 @@ export default function ContactPage() {
                   </div>
                   <div className="flex items-center space-x-3">
                     <MessageSquare className="w-5 h-5" />
-                    <span>WhatsApp: +44 (0) 7497 580 732 </span>
+                    <a href={SITE.telegramHref} className="hover:underline">
+                      Telegram: {SITE.phoneDisplay}
+                    </a>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <MessageSquare className="w-5 h-5" />
+                    <a href={SITE.whatsappHref} className="hover:underline">
+                      WhatsApp: {SITE.phoneDisplay}
+                    </a>
                   </div>
                 </div>
               </div>
@@ -296,14 +309,15 @@ export default function ContactPage() {
         <div className="max-w-4xl mx-auto text-center px-4">
           <h2 className="text-3xl font-bold mb-4">Emergency Situations</h2>
           <p className="text-xl mb-6">
-            If you are in immediate danger or require emergency protection services, contact us now.
+            If you are in immediate danger, call 999 first. For urgent protection, call us at any time.
           </p>
           <Button
             size="lg"
             variant="outline"
             className="border-white text-white hover:bg-white hover:text-red-600 bg-transparent"
+            asChild
           >
-            Emergency Hotline: +44 (0) 7497 580 732
+            <a href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
           </Button>
         </div>
       </section>

@@ -18,10 +18,43 @@ import {
 } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { FaqSection } from "@/components/faq-section"
+import { ServiceJsonLd } from "@/components/json-ld"
+import { pageMetadata, SITE } from "@/lib/site"
+
+const description =
+  "Residential security teams, access control and property protection for private homes and estates across London and the Home Counties."
+
+export const metadata = pageMetadata({
+  title: "Residential Security Teams London & Home Counties | Global Shield",
+  description,
+  path: "/services/residential-security",
+  image: "/images/security-monitoring-center.jpg",
+})
+
+const faqs = [
+  {
+    q: "What is a residential security team?",
+    a: "A residential security team, often shortened to RST, is a group of officers who protect a home and the people in it. They manage visitors and deliveries, patrol the grounds, monitor cameras and alarms, and respond on site if something happens."
+  },
+  {
+    q: "How is a security team different from an alarm or CCTV?",
+    a: "Alarms and cameras tell someone there is a problem. Officers on site can notice suspicious behaviour earlier, manage who comes in and act straight away. The strongest approach uses both."
+  },
+  {
+    q: "Are residential security officers in the UK armed?",
+    a: "No. Private security officers in the UK do not carry firearms. Residential protection relies on deterrence, access control, secure areas within the home and fast contact with the police."
+  },
+  {
+    q: "Can you protect a home while we are travelling?",
+    a: "Yes. Tell us how long the property will be empty, who still needs access and what systems are already in place, and we can recommend suitable cover."
+  }
+]
 
 export default function ResidentialSecurityPage() {
   return (
     <div className="min-h-screen bg-white">
+      <ServiceJsonLd name="Residential Security" description={description} path="/services/residential-security" />
       {/* Hero Section */}
       <section className="relative py-32 bg-black text-white overflow-hidden">
          {/* (No background image—solid black only) */}
@@ -67,12 +100,12 @@ export default function ResidentialSecurityPage() {
               <div className="w-24 h-1 bg-black mb-8" />
               <p className="text-lg text-gray-600 mb-6 leading-relaxed">
                 Our residential security services provide comprehensive protection for your home, family, and assets. We
-                design customized security solutions that integrate seamlessly with your lifestyle while maintaining the
+                design tailored security solutions that integrate seamlessly with your lifestyle while maintaining the
                 highest levels of protection and privacy.
               </p>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                 From perimeter security and access control to surveillance systems and emergency response protocols, we
-                create multi-layered defense systems that deter threats and provide peace of mind. Our dedicated 24/7
+                create multi-layered defence systems that deter threats and provide peace of mind. Our dedicated 24/7
                 in-house security team operates on rotating shifts to ensure continuous protection and immediate
                 response capabilities around the clock.
               </p>
@@ -84,7 +117,7 @@ export default function ResidentialSecurityPage() {
                 </div>
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="w-6 h-6 text-green-600" />
-                  <span className="text-gray-700">Armed Response Teams</span>
+                  <span className="text-gray-700">On-Site Officers</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="w-6 h-6 text-green-600" />
@@ -150,7 +183,7 @@ export default function ResidentialSecurityPage() {
               },
               {
                 icon: Eye,
-                title: "Monitoring Center",
+                title: "Monitoring Centre",
                 desc: "24/7 professional monitoring with immediate response protocols and emergency dispatch services.",
               },
             ].map((solution, index) => (
@@ -176,7 +209,7 @@ export default function ResidentialSecurityPage() {
             <div className="w-24 h-1 bg-black mx-auto mb-8" />
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Protecting high-value properties across the UK's most prestigious residential areas and exclusive
-              neighborhoods.
+              neighbourhoods.
             </p>
           </div>
 
@@ -233,11 +266,11 @@ export default function ResidentialSecurityPage() {
               },
               {
                 title: "Luxury Homes",
-                desc: "High-value residential properties in exclusive neighborhoods with discreet security integration.",
+                desc: "High-value residential properties in exclusive neighbourhoods with discreet security integration.",
               },
               {
                 title: "Penthouses",
-                desc: "High-rise luxury apartments requiring specialized access control and surveillance solutions.",
+                desc: "High-rise luxury apartments requiring specialised access control and surveillance solutions.",
               },
               {
                 title: "Vacation Properties",
@@ -322,7 +355,7 @@ export default function ResidentialSecurityPage() {
                   <div>
                     <h3 className="text-lg font-bold mb-2 text-black">Proven Expertise</h3>
                     <p className="text-gray-600">
-                      Years of experience protecting high-profile residences with zero security breaches on our watch.
+                      Officers who understand how a private household runs and how to protect it without getting in the way.
                     </p>
                   </div>
                 </div>
@@ -370,18 +403,22 @@ export default function ResidentialSecurityPage() {
             <div className="bg-white p-8 rounded-lg shadow-lg">
               <h3 className="text-2xl font-bold mb-6 text-black">Secure Your Home</h3>
               <p className="text-gray-600 mb-6">
-                Contact us for a confidential security assessment and receive a customized residential protection
+                Contact us for a confidential security assessment and receive a tailored residential protection
                 proposal.
               </p>
 
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
                   <Phone className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">+44 (0) 7497 580 732</span>
+                  <a href={SITE.phoneHref} className="text-gray-700 hover:underline">
+                    {SITE.phoneDisplay}
+                  </a>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Mail className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">info@globalshieldprotection.com</span>
+                  <a href={`mailto:${SITE.email}`} className="text-gray-700 hover:underline">
+                    {SITE.email}
+                  </a>
                 </div>
               </div>
 
@@ -405,6 +442,8 @@ export default function ResidentialSecurityPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection heading="Residential Security FAQs" items={faqs} />
 
       {/* Related Services */}
       <section className="py-24">
@@ -434,7 +473,7 @@ export default function ResidentialSecurityPage() {
                     <Shield className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-lg font-bold mb-2 text-black">Secure Transport</h3>
-                  <p className="text-gray-600 text-sm">Armored vehicles and secure transportation solutions</p>
+                  <p className="text-gray-600 text-sm">Chauffeured vehicles with security-trained drivers and planned routes</p>
                 </CardContent>
               </Card>
             </Link>

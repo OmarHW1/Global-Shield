@@ -18,15 +18,44 @@ import {
 } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { FaqSection } from "@/components/faq-section"
+import { ServiceJsonLd } from "@/components/json-ld"
+import { pageMetadata, SITE } from "@/lib/site"
+
+const description =
+  "Threat assessments, counter-surveillance, background checks and online risk monitoring to support personal and corporate security."
+
+export const metadata = pageMetadata({
+  title: "Threat Assessment & Counter-Surveillance London | Global Shield",
+  description,
+  path: "/services/intelligence-surveillance",
+  image: "/images/surveillance-monitoring-center.jpg",
+})
+
+const faqs = [
+  {
+    q: "What is a threat assessment?",
+    a: "It is a structured review of who or what could harm you, how likely that is, and where you are exposed. It leads to a clear set of recommendations rather than a one-size-fits-all package."
+  },
+  {
+    q: "What is counter-surveillance?",
+    a: "Counter-surveillance is the work of finding out whether someone is watching or following you, and then changing routines and movements so they lose the opportunity."
+  },
+  {
+    q: "Is surveillance legal in the UK?",
+    a: "It can be, but it has to respect data protection, privacy and harassment law, and some methods are never lawful. We discuss your reasons and the legal limits before accepting any instruction."
+  }
+]
 
 export default function IntelligenceSurveillancePage() {
   return (
     <div className="min-h-screen bg-white">
+      <ServiceJsonLd name="Intelligence & Surveillance" description={description} path="/services/intelligence-surveillance" />
       {/* Hero Section */}
       <section className="relative py-32 bg-black text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/images/surveillance-operations.jpg"
+            src="/images/surveillance-monitoring-center.jpg"
             alt="Professional surveillance operations"
             fill
             className="object-cover opacity-30"
@@ -39,7 +68,7 @@ export default function IntelligenceSurveillancePage() {
             <div className="w-24 h-1 bg-white mb-8" />
             <p className="text-xl text-gray-300 mb-8 leading-relaxed">
               Professional threat assessment and intelligence gathering services for comprehensive security planning.
-              Our surveillance teams provide critical intelligence to identify and neutralize potential threats before
+              Our surveillance teams provide critical intelligence to identify and neutralise potential threats before
               they materialize.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -393,11 +422,15 @@ export default function IntelligenceSurveillancePage() {
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
                   <Phone className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">Available on request</span>
+                  <a href={SITE.phoneHref} className="text-gray-700 hover:underline">
+                    {SITE.phoneDisplay}
+                  </a>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Mail className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">info@globalshieldprotection.com</span>
+                  <a href={`mailto:${SITE.email}`} className="text-gray-700 hover:underline">
+                    {SITE.email}
+                  </a>
                 </div>
               </div>
 
@@ -425,6 +458,8 @@ export default function IntelligenceSurveillancePage() {
           </div>
         </div>
       </section>
+
+      <FaqSection heading="Intelligence & Surveillance FAQs" items={faqs} />
 
       {/* Related Services */}
       <section className="py-24">

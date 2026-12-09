@@ -2,18 +2,17 @@ import Image from "next/image"
 import Link from "next/link"
 import Script from "next/script"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, ArrowRight, Calendar, User, Share2 } from "lucide-react"
+import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react"
 // If you created the reusable component earlier, you can uncomment this and use it at the bottom.
 // import RelatedArticles from "@/components/blog/RelatedArticles"
 
 export const metadata = {
   title:
-    "The Rise of 'Rolex Ripper' Attacks in London: What HNWIs Need to Know | Global Shield Protection",
+    "The Rise of 'Rolex Ripper' Attacks in London: What HNWIs Need to Know | Global Shield",
   description:
     "A practical, intelligence-led guide to luxury watch theft in London—hotspots, attacker playbooks, and how professional protection prevents incidents.",
-  metadataBase: new URL("https://www.globalshieldprotection.com"),
   alternates: {
-    canonical: "/blog/rolex-ripper-attacks-london",
+    canonical: "/blog/rolex-ripper-gangs-london-elite",
   },
   openGraph: {
     type: "article",
@@ -21,7 +20,7 @@ export const metadata = {
       "The Rise of 'Rolex Ripper' Attacks in London: What HNWIs Need to Know",
     description:
       "Hotspots, attacker playbooks, and prevention strategies for luxury watch owners and public figures.",
-    url: "https://www.globalshieldprotection.com/blog/rolex-ripper-attacks-london",
+    url: "https://www.globalshield.co.uk/blog/rolex-ripper-gangs-london-elite",
     siteName: "Global Shield Protection",
     images: [
       {
@@ -65,7 +64,7 @@ export default function RolexRipperAttacksLondon() {
             description:
               "A practical, intelligence-led guide to luxury watch theft in London—hotspots, attacker playbooks, and how professional protection prevents incidents.",
             image: [
-              "https://www.globalshieldprotection.com/images/luxury-rolex-watch.jpg",
+              "https://www.globalshield.co.uk/images/luxury-rolex-watch.jpg",
             ],
             datePublished: publishedISO,
             dateModified: publishedISO,
@@ -75,13 +74,13 @@ export default function RolexRipperAttacksLondon() {
               name: "Global Shield Protection",
               logo: {
                 "@type": "ImageObject",
-                url: "https://www.globalshieldprotection.com/images/c2-white-logo.png",
+                url: "https://www.globalshield.co.uk/images/c2-white-logo.png",
               },
             },
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id":
-                "https://www.globalshieldprotection.com/blog/rolex-ripper-attacks-london",
+                "https://www.globalshield.co.uk/blog/rolex-ripper-gangs-london-elite",
             },
           }),
         }}
@@ -138,16 +137,6 @@ export default function RolexRipperAttacksLondon() {
             </div>
             <div aria-hidden className="h-1 w-1 rounded-full bg-gray-500" />
             <div>{readTime}</div>
-            <div className="ml-auto">
-              <Button
-                variant="outline"
-                size="sm"
-                className="flex items-center gap-2 bg-transparent text-white border-white/40 hover:bg-white/10"
-              >
-                <Share2 className="w-4 h-4" />
-                Share Article
-              </Button>
-            </div>
           </div>
         </div>
       </section>
@@ -339,14 +328,14 @@ export default function RolexRipperAttacksLondon() {
           {
             href: "/blog/george-clarke-knifepoint-robbery-analysis",
             title: "George Clarke Knifepoint Robbery Analysis",
-            image: "/london-street-scene-with-security-professional.png",
+            image: "/london-street-scene-with-security-professional.jpg",
             excerpt: "Why public figures need close protection services.",
             alt: "Public figure walking with discreet protection",
           },
           {
             href: "/blog/richmond-jewellery-raid-analysis",
             title: "Richmond Jewellery Raid Analysis",
-            image: "/luxury-jewellery-store-security.png",
+            image: "/luxury-jewellery-store-security.jpg",
             excerpt: "How layered retail security prevents seven-figure losses.",
             alt: "Luxury jewellery store with discreet protection",
           },

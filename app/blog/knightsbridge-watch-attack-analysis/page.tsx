@@ -6,20 +6,19 @@ import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react"
 
 export const metadata = {
   title:
-    "Knightsbridge Watch Attack: How Close Protection Could Have Prevented Tragedy | Global Shield Protection",
+    "Knightsbridge Stabbing: Personal Security Lessons for Central London | Global Shield",
   description:
-    "Security analysis of the Knightsbridge watch attack and how professional close protection could have averted the tragedy.",
-  metadataBase: new URL("https://www.globalshieldprotection.com"),
+    "What the July 2025 attack in Knightsbridge shows about personal security, route planning and time spent on the street in central London.",
   alternates: {
     canonical: "/blog/knightsbridge-watch-attack-analysis",
   },
   openGraph: {
     type: "article",
     title:
-      "Knightsbridge Watch Attack: How Close Protection Could Have Prevented Tragedy",
+      "Knightsbridge Stabbing: Personal Security Lessons for Central London",
     description:
-      "How professional close protection could have prevented the incident—and lessons for HNWIs in London.",
-    url: "https://www.globalshieldprotection.com/blog/knightsbridge-watch-attack-analysis",
+      "Lessons on route planning, awareness and time spent on the street in central London.",
+    url: "https://www.globalshield.co.uk/blog/knightsbridge-watch-attack-analysis",
     siteName: "Global Shield Protection",
     images: [
       {
@@ -35,9 +34,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "Knightsbridge Watch Attack: How Close Protection Could Have Prevented Tragedy",
+      "Knightsbridge Stabbing: Personal Security Lessons for Central London",
     description:
-      "How professional close protection could have prevented the incident—and lessons for HNWIs in London.",
+      "Lessons on route planning, awareness and time spent on the street in central London.",
     images: ["/images/monaco-cityscape-sunset.jpg"],
   },
   robots: { index: true, follow: true },
@@ -46,7 +45,6 @@ export const metadata = {
 export default function KnightsbridgeAttackAnalysis() {
   // Dates
   const publishedISO = "2025-08-13T00:00:00.000Z" // publish date (hero)
-  const incidentDisplay = "10 July 2025" // incident date (in-body context)
   const heroDisplayDate = "13 August 2025"
   const readTime = "6 min read"
 
@@ -61,27 +59,27 @@ export default function KnightsbridgeAttackAnalysis() {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
             headline:
-              "Knightsbridge Watch Attack: How Close Protection Could Have Prevented Tragedy",
+              "Knightsbridge Stabbing: Personal Security Lessons for Central London",
             description:
-              "Security analysis of the Knightsbridge watch attack and how professional close protection could have averted the tragedy.",
+              "What the July 2025 attack in Knightsbridge shows about personal security, route planning and time spent on the street in central London.",
             image: [
-              "https://www.globalshieldprotection.com/images/monaco-cityscape-sunset.jpg",
+              "https://www.globalshield.co.uk/images/monaco-cityscape-sunset.jpg",
             ],
             datePublished: publishedISO,
-            dateModified: publishedISO,
+            dateModified: "2026-12-07T00:00:00.000Z",
             author: { "@type": "Organization", name: "Global Shield Protection" },
             publisher: {
               "@type": "Organization",
               name: "Global Shield Protection",
               logo: {
                 "@type": "ImageObject",
-                url: "https://www.globalshieldprotection.com/images/c2-white-logo.png",
+                url: "https://www.globalshield.co.uk/images/c2-white-logo.png",
               },
             },
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id":
-                "https://www.globalshieldprotection.com/blog/knightsbridge-watch-attack-analysis",
+                "https://www.globalshield.co.uk/blog/knightsbridge-watch-attack-analysis",
             },
           }),
         }}
@@ -119,12 +117,11 @@ export default function KnightsbridgeAttackAnalysis() {
           </div>
 
           <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-            Knightsbridge Watch Attack: How Close Protection Could Have Prevented Tragedy
+            Knightsbridge Stabbing: Personal Security Lessons for Central London
           </h1>
 
           <p className="text-xl text-gray-300 mb-8 leading-relaxed">
-            A targeted attack in London&apos;s luxury district exposes the risks facing high-net-worth individuals—and the
-            critical role of proactive security.
+            What a fatal attack in one of London&apos;s busiest luxury districts shows about planning and awareness.
           </p>
 
           <div className="flex flex-wrap items-center gap-6 text-sm text-gray-400">
@@ -148,19 +145,17 @@ export default function KnightsbridgeAttackAnalysis() {
           <div className="prose prose-lg max-w-none">
             <h2 className="text-3xl font-bold text-black mb-6">Incident Overview</h2>
             <p className="text-gray-700 leading-relaxed mb-6">
-              On the evening of <strong>{incidentDisplay}</strong>, a 24-year-old man named Blue Stevens was fatally
-              stabbed outside the Park Tower Club hotel and casino in Knightsbridge, London. The incident occurred in a
-              high-profile luxury shopping area known for its proximity to Harrods and Harvey Nichols—a district that has,
-              in recent years, seen “Rolex Ripper” style robberies targeting individuals wearing high-value timepieces.
+              On the evening of <strong>9 July 2025</strong>, 24-year-old Blue Stevens was fatally stabbed in Seville
+              Street, Knightsbridge. The street is close to Harrods, Harvey Nichols and several luxury hotels.
             </p>
             <p className="text-gray-700 leading-relaxed mb-8">
-              Witnesses reported a masked assailant approaching the victim before the fatal stabbing, with police
-              investigating robbery as a possible motive. The attack was swift, targeted, and brutally efficient—leaving
-              little opportunity for the victim to react.
+              <strong>Updated December 2026:</strong> court proceedings connected to the case are continuing, so this
+              article does not comment on motive or on anyone involved. The points below are general advice for people
+              who spend time in the area.
             </p>
 
             <h2 className="text-3xl font-bold text-black mb-6">
-              Why Knightsbridge is a Hotspot for Targeted Attacks
+              Why Busy Luxury Districts Need Extra Care
             </h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               Knightsbridge, like other international luxury districts, attracts high-net-worth visitors and residents.
@@ -174,7 +169,7 @@ export default function KnightsbridgeAttackAnalysis() {
             </ul>
 
             <h2 className="text-3xl font-bold text-black mb-6">
-              How Close Protection Could Have Prevented This Incident
+              How Close Protection Reduces Risk
             </h2>
 
             <h3 className="text-2xl font-semibold text-black mb-4">1) Protective Surveillance &amp; Advance Recon</h3>
@@ -227,8 +222,7 @@ export default function KnightsbridgeAttackAnalysis() {
               <li>Discreet coordination with venue security and, when appropriate, local law enforcement.</li>
             </ul>
             <p className="text-gray-700 leading-relaxed mb-8">
-              In the Knightsbridge case, these protocols could have eliminated the attacker’s opportunity—either by
-              adjusting movement patterns or intercepting suspicious behaviour early. Learn more about our{" "}
+              No security measure removes risk completely, but planning movements and noticing problems early makes a real difference. Learn more about our{" "}
               <Link href="/services/close-protection" className="text-black underline hover:text-gray-700">
                 Close Protection
               </Link>{" "}
@@ -261,22 +255,10 @@ export default function KnightsbridgeAttackAnalysis() {
               <ul className="list-disc pl-6 text-sm text-gray-600 space-y-1">
                 <li>
                   <a
-                    href="https://news.sky.com/story/three-people-arrested-after-blue-stevens-stabbed-to-death-near-luxury-hotel-in-knightsbridge-13396682"
-                    target="_blank"
-                    rel="nofollow noopener noreferrer"
+                    href="https://www.mynewsdesk.com/uk/metpoliceuk/news/five-men-convicted-as-detectives-uncover-plot-to-help-blue-stevens-murder-suspect-flee-515488"
                     className="text-blue-600 hover:text-blue-800 underline"
                   >
-                    The National — Man Stabbed to Death &apos;by Masked Attacker&apos; in London&apos;s &apos;Rolex Ripper&apos; Hotspot
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://news.met.police.uk/news/three-arrested-in-connection-with-knightsbridge-murder-499415"
-                    target="_blank"
-                    rel="nofollow noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 underline"
-                  >
-                    Met Police Statment 
+                    Metropolitan Police, 1 December 2026
                   </a>
                 </li>
               </ul>
@@ -290,7 +272,7 @@ export default function KnightsbridgeAttackAnalysis() {
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-black mb-8 text-center">Related Articles</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Link href="/blog/luxury-watch-robbery-analysis" className="group">
+            <Link href="/blog/rolex-ripper-gangs-london-elite" className="group">
               <article className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
                 <div className="relative overflow-hidden">
                   <Image
@@ -304,21 +286,21 @@ export default function KnightsbridgeAttackAnalysis() {
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold mb-3 text-black group-hover:text-gray-700 transition-colors">
-                    Luxury Watch Robbery in London – How We Would Have Responded
+                    The Rise of “Rolex Ripper” Attacks in London
                   </h3>
                   <p className="text-gray-600 text-sm">
-                    A breakdown of a recent high-profile theft and preventive measures.
+                    How thieves choose targets, and practical ways to reduce the risk.
                   </p>
                 </div>
               </article>
             </Link>
 
-            <Link href="/blog/executive-protection-trends-2025" className="group">
+            <Link href="/blog/how-to-choose-close-protection-company" className="group">
               <article className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
                 <div className="relative overflow-hidden">
                   <Image
                     src="/images/professional-security-officers.jpg"
-                    alt="Executive protection trends"
+                    alt="Two close protection officers in suits"
                     width={400}
                     height={250}
                     sizes="(max-width:768px) 100vw, 400px"
@@ -327,14 +309,14 @@ export default function KnightsbridgeAttackAnalysis() {
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold mb-3 text-black group-hover:text-gray-700 transition-colors">
-                    Executive Protection Trends for 2025
+                    How to Choose a Close Protection Company
                   </h3>
-                  <p className="text-gray-600 text-sm">Emerging threats and evolving security strategies.</p>
+                  <p className="text-gray-600 text-sm">Licence checks, paperwork and warning signs.</p>
                 </div>
               </article>
             </Link>
 
-            <Link href="/blog/celebrity-stalker-case-study" className="group">
+            <Link href="/blog/george-clarke-knifepoint-robbery-analysis" className="group">
               <article className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
                 <div className="relative overflow-hidden">
                   <Image
@@ -348,10 +330,10 @@ export default function KnightsbridgeAttackAnalysis() {
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold mb-3 text-black group-hover:text-gray-700 transition-colors">
-                    Neutralising a Celebrity Stalking Campaign
+                    George Clarke Knifepoint Robbery
                   </h3>
                   <p className="text-gray-600 text-sm">
-                    How we protected an A-list client from a persistent stalker.
+                    Why recognisable people face extra risk in central London.
                   </p>
                 </div>
               </article>

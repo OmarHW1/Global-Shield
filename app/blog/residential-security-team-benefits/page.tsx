@@ -6,10 +6,9 @@ import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react"
 
 export const metadata = {
   title:
-    "Why Every High-Net-Worth Family Should Consider a Residential Security Team | Global Shield Protection",
+    "Why Every High-Net-Worth Family Should Consider a Residential Security Team | Global Shield",
   description:
     "The modern threat landscape makes a professional residential security team an essential investment for HNW families. Learn what it includes, how it works, and how to start.",
-  metadataBase: new URL("https://www.globalshieldprotection.com"),
   alternates: {
     canonical: "/blog/residential-security-team-benefits",
   },
@@ -19,11 +18,11 @@ export const metadata = {
       "Why Every High-Net-Worth Family Should Consider a Residential Security Team",
     description:
       "What an elite residential security program looks like—staffing models, technology, protocols, and implementation steps.",
-    url: "https://www.globalshieldprotection.com/blog/residential-security-team-benefits",
+    url: "https://www.globalshield.co.uk/blog/residential-security-team-benefits",
     siteName: "Global Shield Protection",
     images: [
       {
-        url: "/luxury-residential-estate-with-security.png",
+        url: "/luxury-residential-estate-with-security.jpg",
         width: 1200,
         height: 630,
         alt: "Discreet security presence at a luxury residential estate",
@@ -38,7 +37,7 @@ export const metadata = {
       "Why Every High-Net-Worth Family Should Consider a Residential Security Team",
     description:
       "What an elite residential security program looks like—staffing models, technology, protocols, and implementation steps.",
-    images: ["/luxury-residential-estate-with-security.png"],
+    images: ["/luxury-residential-estate-with-security.jpg"],
   },
   robots: { index: true, follow: true },
 }
@@ -63,7 +62,7 @@ export default function ResidentialSecurityTeamBenefits() {
             description:
               "The modern threat landscape makes a professional residential security team an essential investment for HNW families. Learn what it includes, how it works, and how to start.",
             image: [
-              "https://www.globalshieldprotection.com/luxury-residential-estate-with-security.png",
+              "https://www.globalshield.co.uk/luxury-residential-estate-with-security.jpg",
             ],
             datePublished: publishedISO,
             dateModified: publishedISO,
@@ -73,13 +72,13 @@ export default function ResidentialSecurityTeamBenefits() {
               name: "Global Shield Protection",
               logo: {
                 "@type": "ImageObject",
-                url: "https://www.globalshieldprotection.com/images/c2-white-logo.png",
+                url: "https://www.globalshield.co.uk/images/c2-white-logo.png",
               },
             },
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id":
-                "https://www.globalshieldprotection.com/blog/residential-security-team-benefits",
+                "https://www.globalshield.co.uk/blog/residential-security-team-benefits",
             },
           }),
         }}
@@ -89,7 +88,7 @@ export default function ResidentialSecurityTeamBenefits() {
       <section className="relative py-32 bg-black text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/luxury-residential-estate-with-security.png"
+            src="/luxury-residential-estate-with-security.jpg"
             alt="Discreet security presence at a luxury residential estate"
             fill
             priority
@@ -343,7 +342,7 @@ export default function ResidentialSecurityTeamBenefits() {
               <article className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
                 <div className="relative overflow-hidden">
                   <Image
-                    src="/london-street-scene-with-security-professional.png"
+                    src="/london-street-scene-with-security-professional.jpg"
                     alt="Public figure moving with discreet protection on a London street"
                     width={400}
                     height={250}

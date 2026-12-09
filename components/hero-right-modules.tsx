@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { CheckCircle, AlertCircle } from "lucide-react"
+import { SITE } from "@/lib/site"
 
 export type HeroModuleType = "none" | "mini-request"
 
@@ -233,8 +234,16 @@ function MiniRequestForm() {
                   <span className="text-white">{"+44 (0) 7497 580 732"}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-gray-300">
-                  <span>WhatsApp Encrypted:</span>
-                  <span className="text-white">+44 (0) 7497 580 732</span>
+                  <span>WhatsApp:</span>
+                  <a href={SITE.whatsappHref} className="text-white hover:underline">
+                    {SITE.phoneDisplay}
+                  </a>
+                </div>
+                <div className="flex items-center justify-between text-xs text-gray-300">
+                  <span>Telegram:</span>
+                  <a href={SITE.telegramHref} className="text-white hover:underline">
+                    {SITE.phoneDisplay}
+                  </a>
                 </div>
               </div>
               <p className="text-[10px] text-gray-400 mt-2">

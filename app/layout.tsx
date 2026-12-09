@@ -5,10 +5,15 @@ import "./globals.css"
 import Navigation from "@/components/navigation"
 import Footer from "@/components/footer"
 import ScrollToTop from "@/components/scroll-to-top"
+import MessageButtons from "@/components/message-buttons"
+import MobileContactBar from "@/components/mobile-contact-bar"
+import { JsonLd } from "@/components/json-ld"
+import { SITE } from "@/lib/site"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: "Global Shield Protection - Bespoke Close Protection | International Risk Management",
   description:
     "Elite close protection services for high-net-worth individuals, celebrities, executives, and diplomats. Precision, Discretion, Peace of Mind.",
@@ -20,7 +25,6 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
-    generator: 'v0.app'
 }
 
 export default function RootLayout({
@@ -29,12 +33,32 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en-GB">
+      <body className={`${inter.className} pb-16 md:pb-0`}>
+        <JsonLd
+          data={{
+            "@type": "ProfessionalService",
+            "@id": `${SITE.url}/#organization`,
+            name: SITE.name,
+            alternateName: "Global Shield Protection",
+            url: SITE.url,
+            logo: `${SITE.url}/images/c1-black-logo.png`,
+            image: `${SITE.url}${SITE.defaultImage}`,
+            telephone: "+447497580732",
+            email: SITE.email,
+            description:
+              "London-based close protection company providing bodyguards, residential security, secure transport and travel security.",
+            address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
+            areaServed: ["London", "United Kingdom", "Worldwide"],
+            sameAs: [SITE.instagram],
+          }}
+        />
         <ScrollToTop />
         <Navigation />
         <main className="pt-16">{children}</main>
         <Footer />
+        <MessageButtons />
+        <MobileContactBar />
       </body>
     </html>
   )

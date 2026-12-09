@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import Link from "next/link"
+import { pageMetadata, SITE } from "@/lib/site"
 import {
   Shield,
   Car,
@@ -21,6 +22,13 @@ import {
   AlertTriangle,
 } from "lucide-react"
 import Image from "next/image"
+
+export const metadata = pageMetadata({
+  title: "Private Security Services in London & Worldwide | Global Shield",
+  description:
+    "Close protection, residential security, secure transport, travel security, VIP protection and threat assessment from a London-based team.",
+  path: "/services",
+})
 
 export default function ServicesPage() {
   return (
@@ -95,7 +103,7 @@ export default function ServicesPage() {
               </div>
 
               <p className="text-gray-600 mb-6 leading-relaxed">
-                Armored vehicles and secure transportation solutions with trained drivers and route security.
+                Chauffeured vehicles with security-trained drivers and planned routes.
               </p>
 
               <div className="space-y-3 mb-8">
@@ -203,7 +211,7 @@ export default function ServicesPage() {
               </div>
 
               <p className="text-gray-600 mb-6 leading-relaxed">
-                Specialized protection for public figures and high-profile individuals requiring absolute discretion.
+                Specialised protection for public figures and high-profile individuals requiring absolute discretion.
               </p>
 
               <div className="space-y-3 mb-8">
@@ -268,14 +276,14 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Specialized Services */}
+      {/* Specialised Services */}
       <section className="py-24 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-6 text-black">Specialized Services</h2>
+            <h2 className="text-4xl font-bold mb-6 text-black">Specialised Services</h2>
             <div className="w-24 h-1 bg-black mx-auto mb-8" />
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Advanced security solutions for unique situations and specialized requirements.
+              Advanced security solutions for unique situations and specialised requirements.
             </p>
           </div>
 
@@ -521,9 +529,12 @@ export default function ServicesPage() {
               size="lg"
               variant="outline"
               className="border-black text-black hover:bg-black hover:text-white px-8 py-4 text-lg font-medium bg-transparent"
+              asChild
             >
-              <Phone className="mr-2 w-5 h-5" />
-              Emergency Hotline
+              <a href={SITE.phoneHref}>
+                <Phone className="mr-2 w-5 h-5" />
+                Call {SITE.phoneDisplay}
+              </a>
             </Button>
           </div>
         </div>

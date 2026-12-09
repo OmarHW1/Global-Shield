@@ -2,14 +2,13 @@ import Image from "next/image"
 import Link from "next/link"
 import Script from "next/script"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, ArrowRight, Calendar, User, Share2 } from "lucide-react"
+import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react"
 
 export const metadata = {
   title:
-    "Residential Security in 2025: Protecting London’s Luxury Homes | Global Shield Protection",
+    "Residential Security in 2025: Protecting London’s Luxury Homes | Global Shield",
   description:
     "The 2025 threat landscape for UHNW households in London—drones, social media OSINT, insider risks, and smart-home exploits—and how layered residential security keeps families safe.",
-  metadataBase: new URL("https://www.globalshieldprotection.com"),
   alternates: {
     canonical: "/blog/residential-security-2025-london-homes",
   },
@@ -19,11 +18,11 @@ export const metadata = {
       "Residential Security in 2025: Protecting London’s Luxury Homes",
     description:
       "Drones, OSINT, insider risks, and smart-home exploits—what’s changed in 2025 and how to harden luxury residences.",
-    url: "https://www.globalshieldprotection.com/case-studies/residential-security-2025-london-homes",
+    url: "https://www.globalshield.co.uk/blog/residential-security-2025-london-homes",
     siteName: "Global Shield Protection",
     images: [
       {
-        url: "/images/london-luxury-home-night.jpg",
+        url: "/luxury-residential-estate-with-security.jpg",
         width: 1200,
         height: 630,
         alt: "Discreetly protected luxury residence in London at night",
@@ -38,7 +37,7 @@ export const metadata = {
       "Residential Security in 2025: Protecting London’s Luxury Homes",
     description:
       "How modern threats target UHNW homes—and the layered defences that work.",
-    images: ["/images/london-luxury-home-night.jpg"],
+    images: ["/luxury-residential-estate-with-security.jpg"],
   },
   robots: { index: true, follow: true },
 }
@@ -63,7 +62,7 @@ export default function ResidentialSecurity2025() {
             description:
               "The 2025 threat landscape for UHNW households in London—drones, social media OSINT, insider risks, and smart-home exploits—and how layered residential security keeps families safe.",
             image: [
-              "https://www.globalshieldprotection.com/images/london-luxury-home-night.jpg",
+              "https://www.globalshield.co.uk/luxury-residential-estate-with-security.jpg",
             ],
             datePublished: publishedISO,
             dateModified: publishedISO,
@@ -73,13 +72,13 @@ export default function ResidentialSecurity2025() {
               name: "Global Shield Protection",
               logo: {
                 "@type": "ImageObject",
-                url: "https://www.globalshieldprotection.com/images/c2-white-logo.png",
+                url: "https://www.globalshield.co.uk/images/c2-white-logo.png",
               },
             },
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id":
-                "https://www.globalshieldprotection.com/case-studies/residential-security-2025-london-homes",
+                "https://www.globalshield.co.uk/blog/residential-security-2025-london-homes",
             },
           }),
         }}
@@ -89,7 +88,7 @@ export default function ResidentialSecurity2025() {
       <section className="relative py-32 bg-black text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/images/london-luxury-home-night.jpg"
+            src="/luxury-residential-estate-with-security.jpg"
             alt="Discreetly protected luxury residence in London at night"
             fill
             priority
@@ -136,16 +135,6 @@ export default function ResidentialSecurity2025() {
             </div>
             <div aria-hidden className="h-1 w-1 rounded-full bg-gray-500" />
             <div>{readTime}</div>
-            <div className="ml-auto">
-              <Button
-                variant="outline"
-                size="sm"
-                className="flex items-center gap-2 bg-transparent text-white border-white/40 hover:bg-white/10"
-              >
-                <Share2 className="w-4 h-4" />
-                Share Article
-              </Button>
-            </div>
           </div>
         </div>
       </section>

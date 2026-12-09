@@ -2,28 +2,27 @@ import Image from "next/image"
 import Link from "next/link"
 import Script from "next/script"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, ArrowRight, Calendar, User, Share2 } from "lucide-react"
+import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react"
 
 export const metadata = {
   title:
-    "Richmond Jewellery Raid: How Retail Security Could Have Prevented a £1.3M Loss | Global Shield Protection",
+    "Richmond Watch Shop Robbery: Security Lessons for High-Value Retailers | Global Shield",
   description:
-    "Security analysis of a high-value jewellery raid in Richmond and how layered retail security can prevent seven-figure losses.",
-  metadataBase: new URL("https://www.globalshieldprotection.com"),
+    "What luxury retailers can learn from the May 2024 Richmond watch shop robbery about access control, staffing and protecting staff.",
   alternates: {
     canonical: "/blog/richmond-jewellery-raid-analysis",
   },
   openGraph: {
     type: "article",
     title:
-      "Richmond Jewellery Raid: How Retail Security Could Have Prevented a £1.3M Loss",
+      "Richmond Watch Shop Robbery: Security Lessons for High-Value Retailers",
     description:
       "A daylight raid exposes critical gaps in high-value retail security — here’s how to close them.",
-    url: "https://www.globalshieldprotection.com/blog/richmond-jewellery-raid-analysis",
+    url: "https://www.globalshield.co.uk/blog/richmond-jewellery-raid-analysis",
     siteName: "Global Shield Protection",
     images: [
       {
-        url: "/luxury-jewellery-store-security.png",
+        url: "/luxury-jewellery-store-security.jpg",
         width: 1200,
         height: 630,
         alt: "Exterior of a luxury jewellery store with discreet security measures",
@@ -35,10 +34,10 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "Richmond Jewellery Raid: How Retail Security Could Have Prevented a £1.3M Loss",
+      "Richmond Watch Shop Robbery: Security Lessons for High-Value Retailers",
     description:
       "A daylight raid exposes critical gaps in high-value retail security — here’s how to close them.",
-    images: ["/luxury-jewellery-store-security.png"],
+    images: ["/luxury-jewellery-store-security.jpg"],
   },
   robots: { index: true, follow: true },
 }
@@ -59,27 +58,27 @@ export default function RichmondJewelleryRaidAnalysis() {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
             headline:
-              "Richmond Jewellery Raid: How Retail Security Could Have Prevented a £1.3M Loss",
+              "Richmond Watch Shop Robbery: Security Lessons for High-Value Retailers",
             description:
-              "Security analysis of a high-value jewellery raid in Richmond and how layered retail security can prevent seven-figure losses.",
+              "What luxury retailers can learn from the May 2024 Richmond watch shop robbery about access control, staffing and protecting staff.",
             image: [
-              "https://www.globalshieldprotection.com/luxury-jewellery-store-security.png",
+              "https://www.globalshield.co.uk/luxury-jewellery-store-security.jpg",
             ],
             datePublished: publishedISO,
-            dateModified: publishedISO,
+            dateModified: "2026-12-07T00:00:00.000Z",
             author: { "@type": "Organization", name: "Global Shield Protection" },
             publisher: {
               "@type": "Organization",
               name: "Global Shield Protection",
               logo: {
                 "@type": "ImageObject",
-                url: "https://www.globalshieldprotection.com/images/c2-white-logo.png",
+                url: "https://www.globalshield.co.uk/images/c2-white-logo.png",
               },
             },
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id":
-                "https://www.globalshieldprotection.com/blog/richmond-jewellery-raid-analysis",
+                "https://www.globalshield.co.uk/blog/richmond-jewellery-raid-analysis",
             },
           }),
         }}
@@ -89,7 +88,7 @@ export default function RichmondJewelleryRaidAnalysis() {
       <section className="relative py-32 bg-black text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/luxury-jewellery-store-security.png"
+            src="/luxury-jewellery-store-security.jpg"
             alt="Exterior of a luxury jewellery store with discreet security measures"
             fill
             priority
@@ -111,13 +110,13 @@ export default function RichmondJewelleryRaidAnalysis() {
           </nav>
 
           <div className="mb-6">
-            <span className="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 border border-blue-200">
-              Case Study
+            <span className="px-3 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-800 border border-orange-200">
+              News Analysis
             </span>
           </div>
 
           <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-            Richmond Jewellery Raid: How Retail Security Could Have Prevented a £1.3M Loss
+            Richmond Watch Shop Robbery: Security Lessons for High-Value Retailers
           </h1>
 
           <p className="text-xl text-gray-300 leading-relaxed mb-8">
@@ -136,12 +135,6 @@ export default function RichmondJewelleryRaidAnalysis() {
             </div>
             <div aria-hidden className="h-1 w-1 rounded-full bg-gray-500" />
             <div>{readTime}</div>
-            <div className="ml-auto">
-              <Button variant="outline" size="sm" className="flex items-center gap-2 bg-transparent text-white border-white/40 hover:bg-white/10">
-                <Share2 className="w-4 h-4" />
-                Share Article
-              </Button>
-            </div>
           </div>
         </div>
       </section>
@@ -152,15 +145,14 @@ export default function RichmondJewelleryRaidAnalysis() {
           <div className="prose prose-lg max-w-none">
             <h2 className="text-3xl font-bold text-black mb-6">Incident Overview</h2>
             <p className="text-gray-700 leading-relaxed mb-6">
-              In <strong>May 2024</strong>, a Richmond jewellery store suffered a high-value loss reported at roughly{" "}
-              <strong>£1.38 million</strong> in luxury watches during a daylight raid. While later court proceedings
-              raised the possibility that the incident may have been staged as part of an insurance scam, the security
-              lessons are the same: high-value retail is a predictable target, and gaps in deterrence, access control,
-              and response invite seven-figure losses.
+              In <strong>May 2024</strong>, robbers attacked and tied up the manager of a watch shop on Kew Road,
+              Richmond, and stole luxury watches reported to be worth more than £1 million. The manager, Oliver White,
+              died the following day. Three men were later convicted of conspiracy to rob and jailed.
             </p>
             <p className="text-gray-700 leading-relaxed mb-8">
-              Whether the event was genuine or contrived, luxury premises operate under exposure that must be managed
-              with layered protection—human presence, technology, and rehearsed procedures working together.
+              The human cost matters far more than the stock. The purpose of retail security is to protect the people
+              behind the counter first. The measures below are general guidance for high-value retailers and are not a
+              judgement on how this shop was run.
             </p>
 
             <h2 className="text-3xl font-bold text-black mb-6">Why Luxury Retail is High-Risk</h2>
@@ -192,7 +184,7 @@ export default function RichmondJewelleryRaidAnalysis() {
             </div>
 
             <h2 className="text-3xl font-bold text-black mb-6">
-              How Security Measures Could Have Prevented This Incident
+              Security Measures for High-Value Retailers
             </h2>
 
             <div className="space-y-6 mb-10">
@@ -292,24 +284,12 @@ export default function RichmondJewelleryRaidAnalysis() {
               </p>
               <ul className="list-disc pl-6 text-sm text-gray-600 space-y-1">
                 <li>
-                  <Link
-                    href="https://example.com/todo-replace-with-guardian-article"
+                  <a
+                    href="https://news.met.police.uk/pressreleases/three-men-jailed-for-richmond-jewellery-robbery-following-met-investigation-3431403"
                     className="text-blue-600 hover:text-blue-800 underline"
-                    target="_blank"
-                    rel="nofollow noopener noreferrer"
                   >
-                    TODO: The Guardian — London jewellery shop robbery was staged, defendant tells court
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="https://example.com/todo-replace-with-police-or-bbc-followup"
-                    className="text-blue-600 hover:text-blue-800 underline"
-                    target="_blank"
-                    rel="nofollow noopener noreferrer"
-                  >
-                    TODO: Follow-up or police statement (BBC/Met Police/Evening Standard)
-                  </Link>
+                    Metropolitan Police: Three men jailed for Richmond jewellery robbery
+                  </a>
                 </li>
               </ul>
             </div>

@@ -1,7 +1,15 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Star, Quote, Shield, Users, Globe, ArrowRight, Building, Eye, Lock, UserCheck } from "lucide-react"
-import Link from "next/link" // Added Link import for navigation
+import Link from "next/link"
+import { pageMetadata } from "@/lib/site"
+
+export const metadata = pageMetadata({
+  title: "Client Testimonials | Global Shield Close Protection",
+  description:
+    "Feedback from private clients, assistants, event teams and partners who have worked with Global Shield.",
+  path: "/testimonials",
+})
 
 export default function TestimonialsPage() {
   return (
@@ -26,12 +34,12 @@ export default function TestimonialsPage() {
               <div className="text-gray-600 font-medium">Satisfied Clients</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-black mb-2">99.9%</div>
-              <div className="text-gray-600 font-medium">Client Retention</div>
+              <div className="text-3xl font-bold text-black mb-2">24/7</div>
+              <div className="text-gray-600 font-medium">Availability</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-black mb-2">100%</div>
-              <div className="text-gray-600 font-medium">Confidentiality</div>
+              <div className="text-3xl font-bold text-black mb-2">NDA</div>
+              <div className="text-gray-600 font-medium">Available on Request</div>
             </div>
           </div>
         </div>
@@ -220,7 +228,7 @@ export default function TestimonialsPage() {
                 </div>
                 <p className="text-gray-700 leading-relaxed">
                   Our clients require the highest levels of discretion. We understand that public testimonials can
-                  compromise security and privacy, which is why we prioritize anonymous feedback and confidential
+                  compromise security and privacy, which is why we prioritise anonymous feedback and confidential
                   service delivery.
                 </p>
               </CardContent>
@@ -232,7 +240,7 @@ export default function TestimonialsPage() {
                   <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
                     <Eye className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-black">Discrete Operations</h3>
+                  <h3 className="text-xl font-bold text-black">Discreet Operations</h3>
                 </div>
                 <p className="text-gray-700 leading-relaxed">
                   Effective security often means invisible security. Our clients value our ability to provide
@@ -256,9 +264,7 @@ export default function TestimonialsPage() {
 
             <p className="text-gray-700 leading-relaxed mb-6">
               Global Shield Protection understands that our clients' anonymity is paramount. Rather than seeking public
-              endorsements, we focus on delivering results that speak for themselves: zero security incidents, 99.9%
-              client retention, and referrals from satisfied clients who trust us with their most valuable asset—their
-              safety.
+              endorsements, we focus on careful work and on earning referrals from people who trust us with their safety.
             </p>
 
             <h4 className="text-xl font-bold text-black mb-4">The Value of Anonymous Feedback</h4>
@@ -276,60 +282,11 @@ export default function TestimonialsPage() {
               and privacy above marketing opportunities.
             </p>
 
-            <h4 className="text-xl font-bold text-black mb-4">Verified Client Experiences</h4>
-
-            <p className="text-gray-700 leading-relaxed mb-6">
-              While our clients prefer anonymity, their experiences with Global Shield Protection are thoroughly
-              documented and verified. We maintain detailed case studies and performance metrics that demonstrate our
-              effectiveness across various security scenarios, from threat prevention to crisis management.
-            </p>
-
             <p className="text-gray-700 leading-relaxed">
               Our reputation in the security industry is built on results, not publicity. We measure success by our
               clients' safety, their continued trust in our services, and their willingness to recommend us to others
-              who require the same level of professional, discrete protection.
+              who require the same level of professional, discreet protection.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 bg-black text-white">
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Our Commitment to Excellence</h2>
-            <div className="w-16 h-1 bg-white mx-auto mb-6" />
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              Measurable results that demonstrate our dedication to client safety and satisfaction.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
-                <Star className="w-6 h-6 text-black" />
-              </div>
-              <div className="text-3xl font-bold mb-2">5/5</div>
-              <div className="text-gray-300 font-medium">Client Satisfaction</div>
-              <div className="text-sm text-gray-400 mt-1">Anonymous reviews</div>
-            </div>
-
-            <div className="text-center">
-              <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="w-6 h-6 text-black" />
-              </div>
-              <div className="text-3xl font-bold mb-2">99.9%</div>
-              <div className="text-gray-300 font-medium">Client Retention</div>
-              <div className="text-sm text-gray-400 mt-1">Long-term partnerships</div>
-            </div>
-
-            <div className="text-center">
-              <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
-                <Shield className="w-6 h-6 text-black" />
-              </div>
-              <div className="text-3xl font-bold mb-2">Zero</div>
-              <div className="text-gray-300 font-medium">Security Incidents</div>
-              <div className="text-sm text-gray-400 mt-1">Perfect track record</div>
-            </div>
           </div>
         </div>
       </section>

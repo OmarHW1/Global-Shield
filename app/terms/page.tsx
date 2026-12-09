@@ -1,5 +1,13 @@
+import { pageMetadata } from "@/lib/site"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Shield, Scale, AlertTriangle } from "lucide-react"
+
+export const metadata = pageMetadata({
+  title: "Terms of Service | Global Shield",
+  description:
+    "Terms that apply to the use of the Global Shield website and services.",
+  path: "/terms",
+})
 
 export default function TermsPage() {
   return (
@@ -174,8 +182,8 @@ export default function TermsPage() {
                   <p>
                     <strong>Global Shield Protection Limited</strong>
                   </p>
-                  <p>Email: info.globalshield@gmail.com</p>
-                  <p>Phone: +44 (0) 749 758 0732</p>
+                  <p>Email: info@globalshield.co.uk</p>
+                  <p>Phone: +44 (0) 7497 580 732</p>
                   <p>Address: London, United Kingdom</p>
                 </div>
               </CardContent>

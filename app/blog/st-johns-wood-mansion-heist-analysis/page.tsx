@@ -6,20 +6,19 @@ import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react"
 
 export const metadata = {
   title:
-    "St John’s Wood Mansion Heist: How a Residential Security Team Could Have Prevented a £10M Loss | Global Shield Protection",
+    "St John’s Wood Mansion Heist: How a Residential Security Team Reduces the Risk | Global Shield",
   description:
-    "Security analysis of a high-profile burglary in St John’s Wood and how professional residential security could have prevented the £10 million loss.",
-  metadataBase: new URL("https://www.globalshieldprotection.com"),
+    "Security analysis of a high-profile burglary in St John’s Wood and how professional residential security reduces the risk of similar losses.",
   alternates: {
     canonical: "/blog/st-johns-wood-mansion-heist-analysis",
   },
   openGraph: {
     type: "article",
     title:
-      "St John’s Wood Mansion Heist: How a Residential Security Team Could Have Prevented a £10M Loss",
+      "St John’s Wood Mansion Heist: How a Residential Security Team Reduces the Risk",
     description:
       "A high-profile burglary analysed through a residential security lens—where it failed and how to harden estates.",
-    url: "https://www.globalshieldprotection.com/blog/st-johns-wood-mansion-heist-analysis",
+    url: "https://www.globalshield.co.uk/blog/st-johns-wood-mansion-heist-analysis",
     siteName: "Global Shield Protection",
     images: [
       {
@@ -35,7 +34,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "St John’s Wood Mansion Heist: How a Residential Security Team Could Have Prevented a £10M Loss",
+      "St John’s Wood Mansion Heist: How a Residential Security Team Reduces the Risk",
     description:
       "A high-profile burglary analysed through a residential security lens—where it failed and how to harden estates.",
     images: ["/images/st-johns-wood-mansion.jpg"],
@@ -59,27 +58,27 @@ export default function StJohnsWoodMansionHeistAnalysis() {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
             headline:
-              "St John’s Wood Mansion Heist: How a Residential Security Team Could Have Prevented a £10M Loss",
+              "St John’s Wood Mansion Heist: How a Residential Security Team Reduces the Risk",
             description:
-              "Security analysis of a high-profile burglary in St John’s Wood and how professional residential security could have prevented the £10 million loss.",
+              "Security analysis of a high-profile burglary in St John’s Wood and how professional residential security reduces the risk of similar losses.",
             image: [
-              "https://www.globalshieldprotection.com/images/st-johns-wood-mansion.jpg",
+              "https://www.globalshield.co.uk/images/st-johns-wood-mansion.jpg",
             ],
             datePublished: publishedISO,
-            dateModified: publishedISO,
+            dateModified: "2026-12-07T00:00:00.000Z",
             author: { "@type": "Organization", name: "Global Shield Protection" },
             publisher: {
               "@type": "Organization",
               name: "Global Shield Protection",
               logo: {
                 "@type": "ImageObject",
-                url: "https://www.globalshieldprotection.com/images/c2-white-logo.png",
+                url: "https://www.globalshield.co.uk/images/c2-white-logo.png",
               },
             },
             mainEntityOfPage: {
               "@type": "WebPage",
               "@id":
-                "https://www.globalshieldprotection.com/blog/st-johns-wood-mansion-heist-analysis",
+                "https://www.globalshield.co.uk/blog/st-johns-wood-mansion-heist-analysis",
             },
           }),
         }}
@@ -117,7 +116,7 @@ export default function StJohnsWoodMansionHeistAnalysis() {
           </div>
 
           <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-            St John’s Wood Mansion Heist: How a Residential Security Team Could Have Prevented a £10M Loss
+            St John’s Wood Mansion Heist: How a Residential Security Team Reduces the Risk
           </h1>
 
           <p className="text-xl text-gray-300 mb-8 leading-relaxed">
@@ -145,7 +144,7 @@ export default function StJohnsWoodMansionHeistAnalysis() {
           <div className="prose prose-lg max-w-none">
             <h2 className="text-3xl font-bold text-black mb-6">Incident Overview</h2>
             <p className="text-gray-700 leading-relaxed mb-6">
-              In <strong>December 2024</strong>, a St John’s Wood mansion was breached by a masked intruder who entered via a bathroom window and used a blowtorch to access a safe. Within minutes, an estimated <strong>£10 million</strong> in jewellery and luxury goods—including a Graff diamond ring and Chopard earrings—was removed before the suspect escaped.
+              In <strong>December 2024</strong>, a St John’s Wood mansion was breached by a masked intruder who entered through a second-floor window and used a blowtorch to access a safe. Within minutes, an estimated <strong>£10 million</strong> in jewellery and luxury goods—including a Graff diamond ring and Chopard earrings—was removed before the suspect escaped.
             </p>
             <p className="text-gray-700 leading-relaxed mb-8">
               Despite CCTV and alarms, the operation was swift and calculated—indicating prior hostile surveillance, exploitation of routine, and gaps between passive technology and active protection.

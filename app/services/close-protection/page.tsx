@@ -3,10 +3,43 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Shield, Users, Clock, Eye, Award, Globe, CheckCircle, ArrowRight, Phone, Mail } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { FaqSection } from "@/components/faq-section"
+import { ServiceJsonLd } from "@/components/json-ld"
+import { pageMetadata, SITE } from "@/lib/site"
+
+const description =
+  "SIA-licensed close protection officers for executives, families and public figures in London, across the UK and abroad. Confidential consultation available."
+
+export const metadata = pageMetadata({
+  title: "Close Protection Services & Bodyguards UK | Global Shield",
+  description,
+  path: "/services/close-protection",
+  image: "/images/hero-security-team.jpg",
+})
+
+const faqs = [
+  {
+    q: "What does a close protection officer do?",
+    a: "A close protection officer plans and manages a client’s personal safety. That includes assessing risk, checking routes and venues in advance, watching for unusual behaviour, coordinating vehicles and staying close enough to move the client away from danger."
+  },
+  {
+    q: "How many officers do I need?",
+    a: "It depends on the risk, the hours and where you are going. A low-profile visit may need one officer, while a public event, a family or 24-hour cover needs a team. We recommend a team size after a risk assessment."
+  },
+  {
+    q: "Do close protection officers need a licence?",
+    a: "Yes, when they are supplied under contract. Anyone contracted to guard a person against assault or injury in the UK needs a Security Industry Authority (SIA) close protection licence. You can check a licence on the public register on GOV.UK."
+  },
+  {
+    q: "Can officers dress to blend in?",
+    a: "Yes. Officers can work in business dress, smart casual or plain clothes so they suit the setting, or can be more visible when a deterrent is useful."
+  }
+]
 
 export default function CloseProtectionPage() {
   return (
     <div className="min-h-screen bg-white">
+      <ServiceJsonLd name="Close Protection" description={description} path="/services/close-protection" />
       {/* Hero Section */}
       <section className="relative py-32 bg-black text-white overflow-hidden">
         <div className="absolute inset-0">
@@ -55,7 +88,7 @@ export default function CloseProtectionPage() {
               <h2 className="text-4xl font-bold mb-6 text-black">What Is Close Protection?</h2>
               <div className="w-24 h-1 bg-black mb-8" />
               <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                Close protection is the specialized practice of safeguarding high-profile individuals through
+                Close protection is the specialised practice of safeguarding high-profile individuals through
                 comprehensive security measures that blend seamlessly with daily life. Our approach combines threat
                 assessment, protective surveillance, and strategic planning to create an invisible shield around our
                 clients.
@@ -121,7 +154,7 @@ export default function CloseProtectionPage() {
               {
                 icon: Eye,
                 title: "Protective Surveillance",
-                desc: "Advanced surveillance techniques to identify and neutralize potential threats before they materialize.",
+                desc: "Advanced surveillance techniques to identify and neutralise potential threats before they materialize.",
               },
               {
                 icon: Globe,
@@ -136,7 +169,7 @@ export default function CloseProtectionPage() {
               {
                 icon: Clock,
                 title: "Event Security",
-                desc: "Specialized protection for public appearances, business meetings, and high-profile events.",
+                desc: "Specialised protection for public appearances, business meetings, and high-profile events.",
               },
               {
                 icon: Award,
@@ -182,7 +215,7 @@ export default function CloseProtectionPage() {
               },
               {
                 title: "Government Officials",
-                desc: "Diplomats, politicians, and civil servants requiring specialized protection protocols.",
+                desc: "Diplomats, politicians, and civil servants requiring specialised protection protocols.",
               },
             ].map((client, index) => (
               <Card key={index} className="border-0 shadow-lg">
@@ -313,11 +346,15 @@ export default function CloseProtectionPage() {
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
                   <Phone className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">Available on request</span>
+                  <a href={SITE.phoneHref} className="text-gray-700 hover:underline">
+                    {SITE.phoneDisplay}
+                  </a>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Mail className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">info@globalshieldprotection.com</span>
+                  <a href={`mailto:${SITE.email}`} className="text-gray-700 hover:underline">
+                    {SITE.email}
+                  </a>
                 </div>
               </div>
 
@@ -342,6 +379,8 @@ export default function CloseProtectionPage() {
         </div>
       </section>
 
+      <FaqSection heading="Close Protection FAQs" items={faqs} />
+
       {/* Related Services */}
       <section className="py-24 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4">
@@ -358,7 +397,7 @@ export default function CloseProtectionPage() {
                     <Shield className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-lg font-bold mb-2 text-black">Secure Transport</h3>
-                  <p className="text-gray-600 text-sm">Armored vehicles and secure transportation solutions</p>
+                  <p className="text-gray-600 text-sm">Chauffeured vehicles with security-trained drivers and planned routes</p>
                 </CardContent>
               </Card>
             </Link>

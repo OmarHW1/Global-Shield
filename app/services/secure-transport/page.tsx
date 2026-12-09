@@ -16,10 +16,39 @@ import {
 } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { FaqSection } from "@/components/faq-section"
+import { ServiceJsonLd } from "@/components/json-ld"
+import { pageMetadata, SITE } from "@/lib/site"
+
+const description =
+  "Security-trained drivers and executive vehicles for airport transfers, events and daily travel in London, with routes planned in advance."
+
+export const metadata = pageMetadata({
+  title: "Secure Transport & Security Chauffeurs London | Global Shield",
+  description,
+  path: "/services/secure-transport",
+  image: "/images/professional-chauffeur-service.jpg",
+})
+
+const faqs = [
+  {
+    q: "What is the difference between a chauffeur and a security driver?",
+    a: "A chauffeur focuses on comfort and punctuality. A security driver does that too, but also plans alternative routes, watches for vehicles that may be following, and chooses pick-up and drop-off points that limit time on the pavement."
+  },
+  {
+    q: "Can a driver work alongside a close protection officer?",
+    a: "Yes, and it is often the better arrangement. The driver stays with the vehicle so it is ready to move, while the officer stays with the client."
+  },
+  {
+    q: "Do you cover airport transfers?",
+    a: "Yes. We can arrange transfers to and from airports and private terminals, with timings adjusted to your flight."
+  }
+]
 
 export default function SecureTransportPage() {
   return (
     <div className="min-h-screen bg-white">
+      <ServiceJsonLd name="Secure Transport" description={description} path="/services/secure-transport" />
       {/* Hero Section */}
       <section className="relative py-32 bg-black text-white overflow-hidden">
         <div className="absolute inset-0 opacity-55">
@@ -196,7 +225,7 @@ export default function SecureTransportPage() {
               {
                 icon: MapPin,
                 title: "GPS Tracking",
-                desc: "Advanced tracking systems with emergency beacon and route optimization features.",
+                desc: "Advanced tracking systems with emergency beacon and route optimisation features.",
               },
               {
                 icon: Clock,
@@ -233,7 +262,7 @@ export default function SecureTransportPage() {
             {[
               {
                 title: "Executive Transport",
-                desc: "Daily transportation for business executives with flexible scheduling and route optimization.",
+                desc: "Daily transportation for business executives with flexible scheduling and route optimisation.",
                 features: ["Dedicated driver", "Flexible scheduling", "Business amenities", "Secure parking"],
               },
               {
@@ -287,12 +316,12 @@ export default function SecureTransportPage() {
               {
                 step: "02",
                 title: "Vehicle Selection",
-                desc: "Matching the appropriate armored vehicle to your security level and comfort preferences.",
+                desc: "Matching the right vehicle to your security level and comfort preferences.",
               },
               {
                 step: "03",
                 title: "Route Planning",
-                desc: "Secure route optimization with alternative paths and emergency protocols established.",
+                desc: "Secure route optimisation with alternative paths and emergency protocols established.",
               },
               {
                 step: "04",
@@ -339,10 +368,9 @@ export default function SecureTransportPage() {
                     <Shield className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold mb-2 text-black">Military-Grade Protection</h3>
+                    <h3 className="text-lg font-bold mb-2 text-black">The Right Vehicle for the Risk</h3>
                     <p className="text-gray-600">
-                      Our vehicles meet international ballistic standards with comprehensive protection against multiple
-                      threat types.
+                      Vehicle choice is matched to your profile, route and passengers, so you are neither over-exposed nor conspicuous.
                     </p>
                   </div>
                 </div>
@@ -376,18 +404,22 @@ export default function SecureTransportPage() {
             <div className="bg-white p-8 rounded-lg shadow-lg">
               <h3 className="text-2xl font-bold mb-6 text-black">Request Secure Transport</h3>
               <p className="text-gray-600 mb-6">
-                Contact us to discuss your transportation security requirements and receive a customized solution
+                Contact us to discuss your transportation security requirements and receive a tailored solution
                 proposal.
               </p>
 
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
                   <Phone className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">Available on request</span>
+                  <a href={SITE.phoneHref} className="text-gray-700 hover:underline">
+                    {SITE.phoneDisplay}
+                  </a>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Mail className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">info@globalshieldprotection.com</span>
+                  <a href={`mailto:${SITE.email}`} className="text-gray-700 hover:underline">
+                    {SITE.email}
+                  </a>
                 </div>
               </div>
 
@@ -411,6 +443,8 @@ export default function SecureTransportPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection heading="Secure Transport FAQs" items={faqs} />
 
       {/* Related Services */}
       <section className="py-24">

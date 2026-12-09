@@ -17,15 +17,44 @@ import {
 } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { FaqSection } from "@/components/faq-section"
+import { ServiceJsonLd } from "@/components/json-ld"
+import { pageMetadata, SITE } from "@/lib/site"
+
+const description =
+  "Discreet security for actors, musicians, athletes, influencers and public figures at events, on set, on tour and in everyday life."
+
+export const metadata = pageMetadata({
+  title: "Celebrity & VIP Protection London | Global Shield",
+  description,
+  path: "/services/celebrity-vip-escort",
+  image: "/images/vip-event-protection.jpg",
+})
+
+const faqs = [
+  {
+    q: "Can you work with my publicist or management team?",
+    a: "Yes. We can coordinate with agents, publicists, assistants, event organisers and venue security so that protection fits around your schedule."
+  },
+  {
+    q: "Can you help with stalking or online threats?",
+    a: "We can assess the risk and advise on protection at home, at work and in public. If you are in immediate danger call 999, and report stalking or threats to the police. Keep copies of every message."
+  },
+  {
+    q: "Will protection stop me meeting fans?",
+    a: "No. Good protection makes it easier. Officers can plan where you stop, how long you stay and how you leave, while keeping the atmosphere friendly."
+  }
+]
 
 export default function CelebrityVIPEscortPage() {
   return (
     <div className="min-h-screen bg-white">
+      <ServiceJsonLd name="Celebrity & VIP Protection" description={description} path="/services/celebrity-vip-escort" />
       {/* Hero Section */}
       <section className="relative py-32 bg-black text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/images/red-carpet-security.jpg"
+            src="/images/vip-event-protection.jpg"
             alt="Red carpet event security"
             fill
             className="object-cover opacity-30"
@@ -34,10 +63,10 @@ export default function CelebrityVIPEscortPage() {
 
         <div className="relative z-10 max-w-6xl mx-auto px-4">
           <div className="max-w-3xl">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">Celebrity & VIP Escort Services</h1>
+            <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">Celebrity & VIP Protection</h1>
             <div className="w-24 h-1 bg-white mb-8" />
             <p className="text-xl text-gray-300 mb-8 leading-relaxed">
-              Discreet protection for public figures, celebrities, and high-profile individuals. Our specialized teams
+              Discreet protection for public figures, celebrities, and high-profile individuals. Our specialised teams
               provide seamless security that preserves your public image while ensuring complete safety and privacy.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -68,7 +97,7 @@ export default function CelebrityVIPEscortPage() {
               <h2 className="text-4xl font-bold mb-6 text-black">Elite Celebrity Protection</h2>
               <div className="w-24 h-1 bg-black mb-8" />
               <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                Our celebrity and VIP escort services are designed specifically for public figures who require the
+                Our celebrity and VIP protection services are designed specifically for public figures who require the
                 highest levels of discretion and professionalism. We understand the unique challenges faced by
                 celebrities, from paparazzi management to fan crowd control.
               </p>
@@ -118,7 +147,7 @@ export default function CelebrityVIPEscortPage() {
             <h2 className="text-4xl font-bold mb-6 text-black">VIP Protection Services</h2>
             <div className="w-24 h-1 bg-black mx-auto mb-8" />
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Specialized security services tailored to the unique needs of celebrities and high-profile individuals.
+              Specialised security services tailored to the unique needs of celebrities and high-profile individuals.
             </p>
           </div>
 
@@ -214,11 +243,11 @@ export default function CelebrityVIPEscortPage() {
         </div>
       </section>
 
-      {/* Specialized Capabilities */}
+      {/* Specialised Capabilities */}
       <section className="py-24 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-6 text-black">Specialized Capabilities</h2>
+            <h2 className="text-4xl font-bold mb-6 text-black">Specialised Capabilities</h2>
             <div className="w-24 h-1 bg-black mx-auto mb-8" />
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Advanced security capabilities designed specifically for the entertainment industry and public figures.
@@ -298,12 +327,12 @@ export default function CelebrityVIPEscortPage() {
               {
                 step: "02",
                 title: "Threat Assessment",
-                desc: "Comprehensive analysis of potential risks including fan behavior, media pressure, and security vulnerabilities.",
+                desc: "Comprehensive analysis of potential risks including fan behaviour, media pressure, and security vulnerabilities.",
               },
               {
                 step: "03",
                 title: "Team Assignment",
-                desc: "Selection of specialized officers trained in celebrity protection and media-sensitive environments.",
+                desc: "Selection of specialised officers trained in celebrity protection and media-sensitive environments.",
               },
               {
                 step: "04",
@@ -352,7 +381,7 @@ export default function CelebrityVIPEscortPage() {
                   <div>
                     <h3 className="text-lg font-bold mb-2 text-black">Media Expertise</h3>
                     <p className="text-gray-600">
-                      Specialized training in media environments with experience managing paparazzi and public
+                      Specialised training in media environments with experience managing paparazzi and public
                       appearances.
                     </p>
                   </div>
@@ -388,18 +417,22 @@ export default function CelebrityVIPEscortPage() {
             <div className="bg-white p-8 rounded-lg shadow-lg">
               <h3 className="text-2xl font-bold mb-6 text-black">Request VIP Protection</h3>
               <p className="text-gray-600 mb-6">
-                Contact us for a confidential consultation to discuss your security needs and receive a customized
+                Contact us for a confidential consultation to discuss your security needs and receive a tailored
                 protection proposal.
               </p>
 
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
                   <Phone className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">Available on request</span>
+                  <a href={SITE.phoneHref} className="text-gray-700 hover:underline">
+                    {SITE.phoneDisplay}
+                  </a>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Mail className="w-5 h-5 text-black" />
-                  <span className="text-gray-700">info@globalshieldprotection.com</span>
+                  <a href={`mailto:${SITE.email}`} className="text-gray-700 hover:underline">
+                    {SITE.email}
+                  </a>
                 </div>
               </div>
 
@@ -427,6 +460,8 @@ export default function CelebrityVIPEscortPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection heading="Celebrity & VIP Protection FAQs" items={faqs} />
 
       {/* Related Services */}
       <section className="py-24">
